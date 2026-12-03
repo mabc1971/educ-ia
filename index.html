@@ -1,0 +1,1187 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Educ-IA — Toda tu escuela con Inteligencia Artificial</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), a.btn { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #f3f5f1;
+        --surface: #ffffff;
+        --surface-2: #edf1ec;
+        --ink: #1d2a24;
+        --muted: #5d6f66;
+        --line: #d7dfd8;
+        --accent: #0c6b57;
+        --accent-dark: #09503f;
+        --accent-soft: #e0efe8;
+        --gold: #a86f0c;
+        --gold-soft: #f7ecd4;
+        --red: #b23a30;
+        --red-soft: #f9e3e0;
+        --green: #2e7d46;
+        --green-soft: #e2f1e4;
+        --amber: #b97d10;
+        --amber-soft: #f8eed3;
+        --shadow: 0 1px 3px rgba(20, 40, 30, .08), 0 6px 18px rgba(20, 40, 30, .06);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1512;
+          --surface: #18211b;
+          --surface-2: #202b23;
+          --ink: #e9f0ea;
+          --muted: #a3b5a9;
+          --line: #2e3d33;
+          --accent: #43bd9f;
+          --accent-dark: #43bd9f;
+          --accent-soft: #1d332a;
+          --gold: #e0aa4e;
+          --gold-soft: #38300f;
+          --red: #e07a6d;
+          --red-soft: #3d2320;
+          --green: #6fce8b;
+          --green-soft: #1e3524;
+          --amber: #e5b95c;
+          --amber-soft: #38300f;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.3);
+        }
+      }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      h1, h2, h3 { line-height: 1.2; margin: 0; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      input, select, textarea { font: inherit; color: var(--ink); }
+      a { color: var(--accent); }
+
+      /* ---------- Botones y campos ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+        border: 1px solid var(--accent); background: var(--accent); color: #fff;
+        border-radius: 10px; padding: .5rem 1rem; font-weight: 600; text-decoration: none;
+      }
+      @media (prefers-color-scheme: dark) { .btn { color: #0c1712; } }
+      .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+      .btn.secundario { background: transparent; color: var(--accent); }
+      .btn.secundario:hover { background: var(--accent-soft); }
+      .btn.peligro { background: transparent; border-color: var(--red); color: var(--red); }
+      .btn.peligro:hover { background: var(--red-soft); }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .btn.chico { padding: .3rem .7rem; font-size: .88rem; min-height: 2.25rem; }
+      .campo { display: flex; flex-direction: column; gap: .3rem; margin-bottom: .9rem; }
+      .campo label { font-weight: 600; font-size: .92rem; }
+      .campo input, .campo select, .campo textarea {
+        border: 1px solid var(--line); background: var(--surface); border-radius: 10px;
+        padding: .55rem .7rem; width: 100%;
+      }
+      .campo input:focus, .campo select:focus, .campo textarea:focus {
+        outline: 2px solid var(--accent); outline-offset: 1px;
+      }
+
+      /* ---------- Acceso ---------- */
+      .acceso-wrap {
+        min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+        padding: 1.2rem;
+      }
+      .acceso {
+        width: 100%; max-width: 430px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 20px; box-shadow: var(--shadow); padding: 2rem 1.8rem;
+      }
+      .marca { font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 700; letter-spacing: -.01em; }
+      .marca span { color: var(--accent); }
+      .lema { color: var(--muted); margin: .3rem 0 1.4rem; font-size: 1.02rem; }
+      .error {
+        background: var(--red-soft); color: var(--red); border-radius: 10px;
+        padding: .6rem .8rem; margin-bottom: 1rem; font-size: .94rem; display: none;
+      }
+      .demo-titulo { font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 1.4rem 0 .6rem; }
+      .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+      .demo-cuenta {
+        border: 1px solid var(--line); background: var(--surface-2); border-radius: 12px;
+        padding: .6rem .7rem; text-align: left; color: var(--ink);
+      }
+      .demo-cuenta strong { display: block; font-size: .95rem; }
+      .demo-cuenta small { color: var(--muted); font-size: .8rem; word-break: break-all; }
+      .demo-cuenta:hover { border-color: var(--accent); }
+      .nota-demo { margin-top: 1rem; font-size: .85rem; color: var(--muted); }
+
+      /* ---------- Estructura de la app ---------- */
+      .app { display: none; min-height: 100dvh; }
+      .app.visible { display: flex; }
+      .barra-lateral {
+        width: 264px; flex: 0 0 264px; background: var(--surface); border-right: 1px solid var(--line);
+        display: flex; flex-direction: column; position: sticky; top: 0; height: 100dvh; overflow-y: auto;
+      }
+      .bl-marca { padding: 1.1rem 1.2rem .4rem; }
+      .bl-marca .marca { font-size: 1.55rem; }
+      .bl-colegio { padding: 0 1.2rem .9rem; color: var(--muted); font-size: .9rem; border-bottom: 1px solid var(--line); }
+      .bl-paquete {
+        margin: .9rem 1rem 0; background: var(--accent-soft); border-radius: 12px; padding: .7rem .85rem;
+      }
+      .bl-paquete small { display: block; color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+      .bl-paquete strong { font-size: 1.02rem; }
+      .bl-paquete a { font-size: .88rem; font-weight: 600; }
+      nav.modulos { padding: .8rem .7rem; display: flex; flex-direction: column; gap: .15rem; flex: 1; }
+      .nav-grupo { font-size: .74rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: .8rem .55rem .3rem; }
+      .nav-item {
+        display: flex; align-items: center; gap: .6rem; width: 100%; text-align: left;
+        background: transparent; border: 0; border-radius: 10px; padding: .55rem .6rem; color: var(--ink);
+        font-size: .97rem;
+      }
+      .nav-item:hover { background: var(--surface-2); }
+      .nav-item.activo { background: var(--accent-soft); font-weight: 700; color: var(--accent-dark); }
+      .nav-item .candado { margin-left: auto; font-size: .8rem; color: var(--muted); }
+      .nav-item .punto { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: 0 0 8px; opacity: .35; }
+      .nav-item.activo .punto { opacity: 1; }
+      .bl-usuario { border-top: 1px solid var(--line); padding: .9rem 1.2rem; }
+      .bl-usuario strong { display: block; font-size: .95rem; }
+      .bl-usuario small { color: var(--muted); display: block; margin-bottom: .5rem; }
+
+      .contenido { flex: 1; min-width: 0; padding: 1.6rem clamp(1rem, 3vw, 2.2rem) 3rem; max-width: 1180px; }
+      .barra-movil {
+        display: none; position: sticky; top: 0; z-index: 20; background: var(--surface);
+        border-bottom: 1px solid var(--line); padding: .6rem 1rem; align-items: center; gap: .8rem;
+      }
+      .barra-movil .marca { font-size: 1.3rem; }
+      .barra-movil button { margin-left: auto; }
+
+      .encabezado-modulo { margin-bottom: 1.3rem; }
+      .encabezado-modulo h1 { font-size: 1.7rem; }
+      .encabezado-modulo p { color: var(--muted); margin-top: .25rem; max-width: 65ch; }
+
+      /* ---------- Tarjetas y rejillas ---------- */
+      .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .9rem; margin-bottom: 1.2rem; }
+      .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow); }
+      .kpi small { display: block; color: var(--muted); font-weight: 600; font-size: .85rem; }
+      .kpi .valor { font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; margin: .15rem 0; }
+      .kpi .detalle { font-size: .88rem; color: var(--muted); }
+      .tarjeta { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem; margin-bottom: 1.2rem; }
+      .tarjeta h2 { font-size: 1.2rem; margin-bottom: .4rem; }
+      .tarjeta h3 { font-size: 1.02rem; margin-bottom: .35rem; }
+      .tarjeta .sub { color: var(--muted); font-size: .93rem; margin-bottom: .8rem; }
+      .rejilla-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+      .rejilla-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+      /* ---------- Tablas ---------- */
+      .tabla-wrap { overflow-x: auto; }
+      table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+      th { text-align: left; color: var(--muted); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; padding: .55rem .6rem; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { padding: .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+      tr:last-child td { border-bottom: 0; }
+      .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+      /* ---------- Etiquetas ---------- */
+      .tag { display: inline-block; border-radius: 999px; padding: .12rem .6rem; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+      .tag.verde { background: var(--green-soft); color: var(--green); }
+      .tag.ambar { background: var(--amber-soft); color: var(--amber); }
+      .tag.rojo { background: var(--red-soft); color: var(--red); }
+      .tag.gris { background: var(--surface-2); color: var(--muted); }
+      .tag.acento { background: var(--accent-soft); color: var(--accent-dark); }
+      .tag.oro { background: var(--gold-soft); color: var(--gold); }
+      .semaforo { display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; font-size: .9rem; }
+      .semaforo i { width: 13px; height: 13px; border-radius: 50%; display: inline-block; flex: 0 0 13px; }
+      .semaforo .v { background: var(--green); } .semaforo .a { background: var(--amber); } .semaforo .r { background: var(--red); }
+
+      /* ---------- Paquetes ---------- */
+      .paquetes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.1rem; }
+      .paquete { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 1.3rem; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+      .paquete.activo { border-color: var(--accent); }
+      .paquete .nivel { font-size: .78rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+      .paquete h3 { font-size: 1.45rem; margin: .25rem 0 .1rem; }
+      .paquete .enfoque { color: var(--accent); font-weight: 700; margin-bottom: .7rem; }
+      .paquete .que-hace { font-size: .95rem; margin-bottom: .7rem; }
+      .paquete .ejemplo { background: var(--surface-2); border-radius: 10px; padding: .7rem .8rem; font-size: .9rem; margin-bottom: .8rem; }
+      .paquete .ejemplo strong { display: block; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
+      .paquete ul { margin: 0 0 1rem; padding-left: 1.15rem; font-size: .92rem; color: var(--muted); }
+      .paquete ul li { margin-bottom: .25rem; }
+      .paquete .pie { margin-top: auto; }
+
+      /* ---------- Bloqueo ---------- */
+      .bloqueo { text-align: center; padding: 2.6rem 1.4rem; }
+      .bloqueo .candado-grande { font-size: 2.6rem; }
+      .bloqueo h2 { margin: .6rem 0 .4rem; }
+      .bloqueo p { color: var(--muted); max-width: 52ch; margin: 0 auto 1.1rem; }
+
+      /* ---------- Chat (Prisma / Oráculo) ---------- */
+      .chat { display: flex; flex-direction: column; gap: .7rem; max-height: 420px; overflow-y: auto; padding: .4rem 0 .8rem; }
+      .msg { max-width: 85%; border-radius: 14px; padding: .65rem .85rem; font-size: .96rem; white-space: pre-wrap; }
+      .msg.ia { background: var(--accent-soft); align-self: flex-start; border-bottom-left-radius: 4px; }
+      .msg.usuario { background: var(--surface-2); align-self: flex-end; border-bottom-right-radius: 4px; }
+      .chat-form { display: flex; gap: .6rem; }
+      .chat-form input { flex: 1; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: .55rem .7rem; }
+      .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .9rem; }
+      .chip {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px;
+        padding: .4rem .85rem; font-size: .88rem; min-height: 2.25rem;
+      }
+      .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+      .filtros { display: flex; flex-wrap: wrap; gap: .7rem; margin-bottom: 1rem; }
+      .filtros .campo { margin-bottom: 0; flex: 1 1 200px; }
+      .vacio { color: var(--muted); padding: 1rem 0; }
+      .alerta-lista { display: flex; flex-direction: column; gap: .6rem; }
+      .alerta { display: flex; gap: .7rem; align-items: flex-start; background: var(--surface-2); border-radius: 10px; padding: .7rem .85rem; font-size: .94rem; }
+      .alerta .icono { font-size: 1.1rem; line-height: 1.3; }
+      .kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+      .columna { background: var(--surface-2); border-radius: 12px; padding: .8rem; }
+      .columna h3 { font-size: .95rem; margin-bottom: .6rem; display: flex; justify-content: space-between; }
+      .ficha { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .7rem; margin-bottom: .55rem; font-size: .9rem; }
+      .ficha strong { display: block; }
+      .ficha small { color: var(--muted); }
+      .resultado { border-radius: 10px; padding: .75rem .9rem; margin-top: .8rem; font-size: .95rem; display: none; }
+      .resultado.ok { background: var(--green-soft); color: var(--green); display: block; }
+      .resultado.pendiente { background: var(--amber-soft); color: var(--amber); display: block; }
+      .oculto { display: none !important; }
+
+      /* En pantallas chicas las tablas se apilan como fichas, sin scroll lateral */
+      @media (max-width: 700px) {
+        .tabla-wrap { overflow-x: visible; }
+        .tabla-wrap table, .tabla-wrap tbody { display: block; width: 100%; }
+        .tabla-wrap thead { display: none; }
+        .tabla-wrap tr {
+          display: block; border: 1px solid var(--line); border-radius: 12px;
+          padding: .45rem .75rem; margin-bottom: .65rem; background: var(--surface);
+        }
+        .tabla-wrap td {
+          display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+          border-bottom: 1px dashed var(--line); padding: .42rem 0; text-align: right;
+        }
+        .tabla-wrap td:last-child { border-bottom: 0; }
+        .tabla-wrap td::before {
+          content: attr(data-label); font-weight: 700; color: var(--muted); font-size: .78rem;
+          letter-spacing: .04em; text-transform: uppercase; text-align: left; flex: 0 0 auto;
+        }
+        .tabla-wrap td.sin-etiqueta::before { content: ""; }
+      }
+
+      @media (max-width: 860px) {
+        .rejilla-2, .rejilla-3 { grid-template-columns: 1fr; }
+        .barra-lateral {
+          position: fixed; inset: 0 auto 0 0; z-index: 40; transform: translateX(-105%);
+          transition: transform .22s ease; box-shadow: var(--shadow); width: 280px; flex-basis: 280px;
+        }
+        .barra-lateral.abierta { transform: translateX(0); }
+        .barra-movil { display: flex; }
+        .app.visible { flex-direction: column; }
+        .contenido { padding-top: 1.1rem; width: 100%; }
+        .demo-grid { grid-template-columns: 1fr; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .barra-lateral { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= ACCESO ================= -->
+    <div class="acceso-wrap" id="vista-acceso">
+      <section class="acceso" aria-label="Acceso a Educ-IA">
+        <div class="marca">Educ<span>-IA</span></div>
+        <p class="lema">Toda tu escuela con Inteligencia Artificial</p>
+        <div class="error" id="error-acceso" role="alert"></div>
+        <form id="form-acceso">
+          <div class="campo">
+            <label for="inp-correo">Correo</label>
+            <input id="inp-correo" type="email" autocomplete="username" placeholder="tucorreo@colegio.edu" required />
+          </div>
+          <div class="campo">
+            <label for="inp-clave">Contraseña</label>
+            <input id="inp-clave" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          </div>
+          <button class="btn" type="submit" style="width:100%">Entrar</button>
+        </form>
+        <p class="demo-titulo">Cuentas demo — Colegio Educ-IA Demo</p>
+        <div class="demo-grid" id="demo-grid"></div>
+        <p class="nota-demo">Todas las cuentas demo usan la contraseña <strong>Demo123</strong>. Toca una cuenta para entrar directo. Los datos son de ejemplo: 36 alumnos, 6 grupos y 8 docentes.</p>
+      </section>
+    </div>
+
+    <!-- ================= APP ================= -->
+    <div class="app" id="vista-app">
+      <div class="barra-movil">
+        <div class="marca">Educ<span>-IA</span></div>
+        <button class="btn secundario chico" id="btn-menu" aria-label="Abrir menú">Menú ☰</button>
+      </div>
+      <aside class="barra-lateral" id="barra-lateral">
+        <div class="bl-marca"><div class="marca">Educ<span>-IA</span></div></div>
+        <div class="bl-colegio">Colegio Educ-IA Demo<br />Toda tu escuela con Inteligencia Artificial</div>
+        <div class="bl-paquete">
+          <small>Paquete activo</small>
+          <strong id="bl-paquete-nombre">Esencial</strong><br />
+          <a href="#" id="bl-ir-paquetes">Ver paquetes →</a>
+        </div>
+        <nav class="modulos" id="nav-modulos" aria-label="Módulos"></nav>
+        <div class="bl-usuario">
+          <strong id="usuario-nombre"></strong>
+          <small id="usuario-rol"></small>
+          <button class="btn secundario chico" id="btn-salir">Cerrar sesión</button>
+        </div>
+      </aside>
+      <main class="contenido" id="contenido"></main>
+    </div>
+
+    <script>
+      "use strict";
+      /* ============================================================
+         Educ-IA — versión estática en un solo archivo.
+         Sin servidor: los datos viven en memoria durante la sesión.
+         ============================================================ */
+
+      /* ---------- Utilidades ---------- */
+      function semilla(n) { let s = n * 9301 + 49297; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+      const rnd = semilla(20261203);
+      function elegir(arr) { return arr[Math.floor(rnd() * arr.length)]; }
+      function dinero(n) { return "$" + n.toLocaleString("es-MX", { minimumFractionDigits: 0 }) + " MXN"; }
+      function promedio(arr) { return arr.reduce((a, b) => a + b, 0) / arr.length; }
+      function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+      /* ---------- Usuarios y roles ---------- */
+      const USUARIOS = [
+        { correo: "admin@educia.demo",    clave: "Demo123", nombre: "Dirección — Colegio Educ-IA Demo", rol: "direccion", rolTexto: "Dirección" },
+        { correo: "docente@educia.demo",  clave: "Demo123", nombre: "Mtra. Laura Hernández",          rol: "docente",   rolTexto: "Docente" },
+        { correo: "finanzas@educia.demo", clave: "Demo123", nombre: "C.P. Jorge Ramírez",             rol: "finanzas",  rolTexto: "Finanzas" },
+        { correo: "padre@educia.demo",    clave: "Demo123", nombre: "Familia Torres",                   rol: "padre",     rolTexto: "Padre de familia", hijos: [0, 7] }
+      ];
+
+      /* ---------- Datos del colegio demo ---------- */
+      const GRUPOS = [
+        { id: "1PA", nombre: "1° A Primaria",   nivel: "Primaria",   docente: 0 },
+        { id: "2PA", nombre: "2° A Primaria",   nivel: "Primaria",   docente: 1 },
+        { id: "3PA", nombre: "3° A Primaria",   nivel: "Primaria",   docente: 2 },
+        { id: "1SA", nombre: "1° A Secundaria", nivel: "Secundaria", docente: 3 },
+        { id: "2SA", nombre: "2° A Secundaria", nivel: "Secundaria", docente: 4 },
+        { id: "3SA", nombre: "3° A Secundaria", nivel: "Secundaria", docente: 5 }
+      ];
+      const DOCENTES = [
+        { nombre: "Laura Hernández Ruiz",    puesto: "Docente titular",      grupo: "1° A Primaria",   antiguedad: "6 años",  estado: "Activo" },
+        { nombre: "Carlos Mendoza Pérez",    puesto: "Docente titular",      grupo: "2° A Primaria",   antiguedad: "4 años",  estado: "Activo" },
+        { nombre: "Ana Sofía Delgado",       puesto: "Docente titular",      grupo: "3° A Primaria",   antiguedad: "8 años",  estado: "Activo" },
+        { nombre: "Roberto Fuentes León",    puesto: "Matemáticas",          grupo: "1° A Secundaria", antiguedad: "5 años",  estado: "Activo" },
+        { nombre: "María Fernanda Ortiz",    puesto: "Español",              grupo: "2° A Secundaria", antiguedad: "7 años",  estado: "Activo" },
+        { nombre: "Diego Salas Camacho",     puesto: "Ciencias",             grupo: "3° A Secundaria", antiguedad: "3 años",  estado: "Activo" },
+        { nombre: "Valeria Núñez Prado",     puesto: "Inglés",               grupo: "Primaria y Secundaria", antiguedad: "4 años", estado: "Activo" },
+        { nombre: "Andrés Robles Mora",      puesto: "Educación física",     grupo: "Primaria y Secundaria", antiguedad: "2 años", estado: "Activo" }
+      ];
+      const NOMBRES = ["Sofía","Mateo","Valentina","Santiago","Regina","Leonardo","Camila","Emiliano","Fernanda","Diego","Renata","Andrés","Isabella","Sebastián","Victoria","Alejandro","Daniela","Rodrigo","Natalia","Gabriel","Mariana","Joaquín","Lucía","Emilio","Paola","Ricardo","Elena","Tomás","Carmen","Hugo","Abril","Iván","Ximena","Óscar","Daniel","Paula"];
+      const APELLIDOS = ["Torres","García","López","Martínez","Reyes","Cruz","Flores","Vargas","Ríos","Mendoza","Herrera","Guerrero","Navarro","Salazar","Campos","Ortiz","Delgado","Peña","Rojas","Serrano"];
+      const MATERIAS = ["Español", "Matemáticas", "Ciencias", "Inglés"];
+
+      const ALUMNOS = NOMBRES.map(function (nombre, i) {
+        const grupo = GRUPOS[Math.floor(i / 6)];
+        const notas = MATERIAS.map(function () { return Math.round((6 + rnd() * 4) * 10) / 10; });
+        const prom = Math.round(promedio(notas) * 10) / 10;
+        const asistencia = Math.round(78 + rnd() * 22);
+        const colegiatura = grupo.nivel === "Primaria" ? 4200 : 5100;
+        const estadoPago = rnd() < 0.68 ? "Al corriente" : (rnd() < 0.55 ? "Pendiente" : "Vencido");
+        let bienestar = "verde";
+        if (prom < 7 || asistencia < 85) bienestar = "rojo";
+        else if (prom < 8.2 || asistencia < 92) bienestar = "amarillo";
+        return {
+          id: i, nombre: nombre + " " + elegir(APELLIDOS) + " " + elegir(APELLIDOS),
+          grupo: grupo.id, grupoNombre: grupo.nombre, nivel: grupo.nivel,
+          notas: notas, prom: prom, asistencia: asistencia,
+          colegiatura: colegiatura, estadoPago: estadoPago,
+          bienestar: bienestar, tutor: "Familia " + nombre
+        };
+      });
+
+      const COBROS = ALUMNOS.map(function (a, i) {
+        return {
+          folio: "REC-" + (1040 + i), alumno: a.nombre, grupo: a.grupoNombre,
+          concepto: "Colegiatura diciembre", monto: a.colegiatura,
+          estado: a.estadoPago === "Al corriente" ? "Pagado" : a.estadoPago
+        };
+      });
+
+      const ADMISIONES = [
+        { familia: "Familia Aguirre",  nivel: "Primaria",   etapa: "Inscrito",    contacto: "Visitó el 18 de noviembre" },
+        { familia: "Familia Beltrán",  nivel: "Secundaria", etapa: "Visita",      contacto: "Visita agendada el 5 de diciembre" },
+        { familia: "Familia Cordero",  nivel: "Primaria",   etapa: "Contactado",  contacto: "Pidió informes por WhatsApp" },
+        { familia: "Familia Duarte",   nivel: "Primaria",   etapa: "Nuevo",       contacto: "Llegó por recomendación" },
+        { familia: "Familia Espinosa", nivel: "Secundaria", etapa: "Inscrito",    contacto: "Hermano de alumna actual" },
+        { familia: "Familia Falcón",   nivel: "Secundaria", etapa: "Visita",      contacto: "Visitó el 25 de noviembre" },
+        { familia: "Familia Godínez",  nivel: "Primaria",   etapa: "Contactado",  contacto: "Dejó sus datos en la feria escolar" },
+        { familia: "Familia Huerta",   nivel: "Primaria",   etapa: "Nuevo",       contacto: "Formulario web, 1 de diciembre" }
+      ];
+
+      /* Familias de Crecimiento (Grow): visitaron y aún no se inscriben */
+      const CRECIMIENTO = [
+        { familia: "Familia Aguirre",  nivel: "Primaria",   visita: "12 de noviembre", dias: 21, interes: "Alto",   estado: "En seguimiento", nota: "Pidió opciones de pago." },
+        { familia: "Familia Beltrán",  nivel: "Secundaria", visita: "20 de noviembre", dias: 13, interes: "Alto",   estado: "En seguimiento", nota: "Compara con otro colegio de la zona." },
+        { familia: "Familia Cordero",  nivel: "Primaria",   visita: "5 de noviembre",  dias: 28, interes: "Medio",  estado: "Sin respuesta",  nota: "No contestó los últimos dos mensajes." },
+        { familia: "Familia Falcón",   nivel: "Secundaria", visita: "25 de noviembre", dias: 8,  interes: "Alto",   estado: "En seguimiento", nota: "Preguntó por beca para hermanos." },
+        { familia: "Familia Godínez",  nivel: "Primaria",   visita: "15 de noviembre", dias: 18, interes: "Medio",  estado: "En seguimiento", nota: "Espera la quincena para decidir." },
+        { familia: "Familia Miranda",  nivel: "Secundaria", visita: "28 de octubre",   dias: 36, interes: "Bajo",   estado: "Sin respuesta",  nota: "Visitó en la jornada de puertas abiertas." }
+      ];
+
+      const PERSONAL_EXTRA = [
+        { nombre: "Lucía Alonso Vargas", puesto: "Administración", area: "Oficina", antiguedad: "5 años", estado: "Activo" },
+        { nombre: "Jorge Ramírez Soto",  puesto: "Finanzas y cobranza", area: "Oficina", antiguedad: "6 años", estado: "Activo" },
+        { nombre: "Carmen Vega Luna",    puesto: "Dirección", area: "Dirección", antiguedad: "11 años", estado: "Activo" },
+        { nombre: "Pedro Castañeda Ruiz", puesto: "Mantenimiento", area: "Servicios", antiguedad: "3 años", estado: "Activo" }
+      ];
+
+      const INGRESOS_MES = [
+        { mes: "Sep", monto: 148000 }, { mes: "Oct", monto: 156500 },
+        { mes: "Nov", monto: 151200 }, { mes: "Dic", monto: 138900 }
+      ];
+
+      /* ---------- Paquetes acumulativos ---------- */
+      const PAQUETES = [
+        {
+          nombre: "Esencial", enfoque: "Aula — lo fundamental para operar",
+          queHace: "Centraliza la gestión diaria del colegio: lo académico, las familias, las finanzas, las admisiones y la operación, todo en el mismo sistema.",
+          ejemplo: "Das de alta a un alumno y gestionas su expediente, su asistencia y sus colegiaturas desde el mismo sistema.",
+          incluye: ["Panel de control", "Control escolar", "Avance académico", "Finanzas", "Cobranza", "Admisiones", "Informes a padres"]
+        },
+        {
+          nombre: "IAvanza", enfoque: "Campus — herramientas ampliadas",
+          queHace: "Todo lo de Esencial, más herramientas de crecimiento para dar seguimiento a las familias interesadas que visitaron el colegio y todavía no se inscriben.",
+          ejemplo: "Con Grow retomas el contacto con quienes visitaron el colegio pero todavía no se inscriben. Si piden un descuento fuera de las reglas, el agente solicita autorización.",
+          incluye: ["Todo lo de Esencial", "Crecimiento (Grow): seguimiento automático a familias que visitaron", "Regla de descuentos: hasta 10% se autoriza solo; más de 10% lo autoriza Dirección"]
+        },
+        {
+          nombre: "Integral", enfoque: "Comunidad — conexión total",
+          queHace: "Todo lo de IAvanza más gestión de personal, bienestar escolar y una versión básica de Prisma, el tutor con IA.",
+          ejemplo: "Además de administrar el colegio, el equipo puede dar seguimiento al bienestar escolar de cada alumno y ofrecer apoyo al aprendizaje con Prisma.",
+          incluye: ["Todo lo de IAvanza", "Gestión de personal", "Bienestar escolar con semáforo por alumno", "Prisma básico: tutor con IA para los alumnos"]
+        },
+        {
+          nombre: "Piloto IA", enfoque: "Mente · Sinapsis — IA en control",
+          queHace: "Todo lo de Integral, más Prisma completo, Oráculo para consultar los datos del colegio, Equipo IA para delegar tareas a agentes y Apps a medida.",
+          ejemplo: "Dirección pregunta por qué bajó la reinscripción en secundaria, o encarga a un agente gestionar una suplencia dentro de sus permisos.",
+          incluye: ["Todo lo de Integral", "Prisma completo", "Oráculo: preguntas en lenguaje natural sobre los datos del colegio", "Equipo IA: agentes que ejecutan tareas delegadas", "Apps a medida: herramientas propias del colegio"]
+        }
+      ];
+
+      /* ---------- Módulos ---------- */
+      const MODULOS = [
+        { id: "panel",      nombre: "Panel de control",  paquete: 0, roles: ["direccion", "docente", "finanzas", "padre"], grupo: "Esencial · Aula" },
+        { id: "paquetes",   nombre: "Paquetes",          paquete: 0, roles: ["direccion", "docente", "finanzas", "padre"], grupo: "Esencial · Aula" },
+        { id: "control",    nombre: "Control escolar",   paquete: 0, roles: ["direccion", "docente", "finanzas"], grupo: "Esencial · Aula" },
+        { id: "academico",  nombre: "Avance académico",  paquete: 0, roles: ["direccion", "docente", "padre"], grupo: "Esencial · Aula" },
+        { id: "finanzas",   nombre: "Finanzas",          paquete: 0, roles: ["direccion", "finanzas"], grupo: "Esencial · Aula" },
+        { id: "cobranza",   nombre: "Cobranza",          paquete: 0, roles: ["direccion", "finanzas"], grupo: "Esencial · Aula" },
+        { id: "admisiones", nombre: "Admisiones",        paquete: 0, roles: ["direccion", "finanzas"], grupo: "Esencial · Aula" },
+        { id: "informes",   nombre: "Informes a padres", paquete: 0, roles: ["direccion", "docente", "finanzas", "padre"], grupo: "Esencial · Aula" },
+        { id: "crecimiento", nombre: "Crecimiento (Grow)", paquete: 1, roles: ["direccion", "finanzas"], grupo: "IAvanza · Campus" },
+        { id: "personal",   nombre: "Personal",          paquete: 2, roles: ["direccion"], grupo: "Integral · Comunidad" },
+        { id: "bienestar",  nombre: "Bienestar escolar", paquete: 2, roles: ["direccion", "docente"], grupo: "Integral · Comunidad" },
+        { id: "prisma",     nombre: "Prisma — Tutor IA", paquete: 2, roles: ["direccion", "docente", "padre"], grupo: "Integral · Comunidad" },
+        { id: "oraculo",    nombre: "Oráculo",           paquete: 3, roles: ["direccion", "docente", "finanzas"], grupo: "Piloto IA · Mente" },
+        { id: "equipo",     nombre: "Equipo IA",         paquete: 3, roles: ["direccion"], grupo: "Piloto IA · Mente" },
+        { id: "apps",       nombre: "Apps a medida",     paquete: 3, roles: ["direccion"], grupo: "Piloto IA · Mente" }
+      ];
+
+      /* ---------- Estado de la sesión (solo en memoria) ---------- */
+      let usuario = null;
+      let paqueteActivo = 0; /* Esencial */
+      let moduloActual = "panel";
+      let autorizaciones = []; /* descuentos pendientes en Grow */
+      let tareasIA = [];
+      let appsCreadas = [
+        { nombre: "Control de transporte", desc: "Rutas, paradas y avisos de llegada para las familias.", base: "Control escolar" },
+        { nombre: "Biblioteca digital", desc: "Préstamos y devoluciones de libros por grupo.", base: "Avance académico" }
+      ];
+      let mensajesPrisma = [];
+      let mensajesOraculo = [];
+    </script>
+    <script>
+      "use strict";
+      const $ = function (id) { return document.getElementById(id); };
+      const contenido = $("contenido");
+
+      /* Etiqueta cada celda con su encabezado, para la vista apilada en móvil */
+      function etiquetarTablas() {
+        contenido.querySelectorAll("table").forEach(function (t) {
+          const heads = Array.prototype.map.call(t.querySelectorAll("thead th"), function (th) { return th.textContent.trim(); });
+          t.querySelectorAll("tbody tr").forEach(function (tr) {
+            Array.prototype.forEach.call(tr.children, function (td, i) {
+              if (heads[i]) td.setAttribute("data-label", heads[i]);
+              else td.classList.add("sin-etiqueta");
+            });
+          });
+        });
+      }
+      new MutationObserver(etiquetarTablas).observe(contenido, { childList: true, subtree: true });
+
+      /* ---------- Acceso ---------- */
+      const demoGrid = $("demo-grid");
+      USUARIOS.forEach(function (u) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "demo-cuenta";
+        b.innerHTML = "<strong>" + esc(u.rolTexto) + "</strong><small>" + esc(u.correo) + "</small>";
+        b.addEventListener("click", function () { entrar(u); });
+        demoGrid.appendChild(b);
+      });
+      $("form-acceso").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const correo = $("inp-correo").value.trim().toLowerCase();
+        const clave = $("inp-clave").value;
+        const u = USUARIOS.find(function (x) { return x.correo === correo && x.clave === clave; });
+        if (!u) {
+          const err = $("error-acceso");
+          err.textContent = "Correo o contraseña incorrectos. Usa una de las cuentas demo de abajo.";
+          err.style.display = "block";
+          return;
+        }
+        entrar(u);
+      });
+      function entrar(u) {
+        usuario = u;
+        $("vista-acceso").style.display = "none";
+        $("vista-app").classList.add("visible");
+        $("usuario-nombre").textContent = u.nombre;
+        $("usuario-rol").textContent = u.rolTexto + " · " + u.correo;
+        construirNav();
+        irA("panel");
+      }
+      $("btn-salir").addEventListener("click", function () {
+        usuario = null;
+        $("vista-app").classList.remove("visible");
+        $("vista-acceso").style.display = "flex";
+        $("inp-clave").value = "";
+      });
+
+      /* ---------- Navegación ---------- */
+      function moduloVisible(m) { return m.roles.indexOf(usuario.rol) !== -1; }
+      function moduloDesbloqueado(m) { return paqueteActivo >= m.paquete; }
+      function construirNav() {
+        const nav = $("nav-modulos");
+        nav.innerHTML = "";
+        let grupoActual = "";
+        MODULOS.filter(moduloVisible).forEach(function (m) {
+          if (m.grupo !== grupoActual) {
+            grupoActual = m.grupo;
+            const g = document.createElement("div");
+            g.className = "nav-grupo"; g.textContent = grupoActual;
+            nav.appendChild(g);
+          }
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "nav-item" + (m.id === moduloActual ? " activo" : "");
+          b.dataset.modulo = m.id;
+          b.innerHTML = '<span class="punto"></span>' + esc(m.nombre) +
+            (moduloDesbloqueado(m) ? "" : '<span class="candado" title="Requiere el paquete ' + esc(PAQUETES[m.paquete].nombre) + '">🔒</span>');
+          b.addEventListener("click", function () { irA(m.id); $("barra-lateral").classList.remove("abierta"); });
+          nav.appendChild(b);
+        });
+        $("bl-paquete-nombre").textContent = PAQUETES[paqueteActivo].nombre;
+      }
+      $("btn-menu").addEventListener("click", function () { $("barra-lateral").classList.toggle("abierta"); });
+      $("bl-ir-paquetes").addEventListener("click", function (e) { e.preventDefault(); irA("paquetes"); $("barra-lateral").classList.remove("abierta"); });
+
+      function irA(id) {
+        moduloActual = id;
+        construirNav();
+        const m = MODULOS.find(function (x) { return x.id === id; });
+        if (!moduloDesbloqueado(m)) { renderBloqueo(m); window.scrollTo(0, 0); return; }
+        RENDER[id]();
+        window.scrollTo(0, 0);
+      }
+      function renderBloqueo(m) {
+        contenido.innerHTML =
+          '<section class="tarjeta bloqueo"><div class="candado-grande">🔒</div>' +
+          "<h2>" + esc(m.nombre) + " está en el paquete " + esc(PAQUETES[m.paquete].nombre) + "</h2>" +
+          "<p>Tu colegio tiene activo el paquete <strong>" + esc(PAQUETES[paqueteActivo].nombre) + "</strong>. " +
+          "Los paquetes son acumulativos: al activar <strong>" + esc(PAQUETES[m.paquete].nombre) + "</strong> se desbloquea este módulo y todo lo de los niveles anteriores.</p>" +
+          (usuario.rol === "direccion"
+            ? '<button class="btn" id="btn-ir-paquetes2">Ver paquetes y activar</button>'
+            : "<p><strong>Solo Dirección puede activar paquetes.</strong> Entra con la cuenta de Dirección para cambiar el paquete activo.</p>") +
+          "</section>";
+        const b = $("btn-ir-paquetes2");
+        if (b) b.addEventListener("click", function () { irA("paquetes"); });
+      }
+      function encabezado(titulo, sub) {
+        return '<div class="encabezado-modulo"><h1>' + esc(titulo) + "</h1><p>" + esc(sub) + "</p></div>";
+      }
+
+      /* ---------- Datos derivados ---------- */
+      function promGeneral() { return Math.round(promedio(ALUMNOS.map(function (a) { return a.prom; })) * 10) / 10; }
+      function asistenciaGeneral() { return Math.round(promedio(ALUMNOS.map(function (a) { return a.asistencia; }))); }
+      function enRiesgo() { return ALUMNOS.filter(function (a) { return a.prom < 7.5 || a.asistencia < 85; }); }
+      function vencidos() { return COBROS.filter(function (c) { return c.estado === "Vencido"; }); }
+      function pendientes() { return COBROS.filter(function (c) { return c.estado === "Pendiente"; }); }
+      function sumaCobros(lista) { return lista.reduce(function (s, c) { return s + c.monto; }, 0); }
+      function alumnosVisibles() {
+        if (usuario.rol === "padre") return ALUMNOS.filter(function (a) { return usuario.hijos.indexOf(a.id) !== -1; });
+        return ALUMNOS;
+      }
+      function tagPago(estado) {
+        if (estado === "Pagado" || estado === "Al corriente") return '<span class="tag verde">' + estado + "</span>";
+        if (estado === "Pendiente") return '<span class="tag ambar">Pendiente</span>';
+        return '<span class="tag rojo">Vencido</span>';
+      }
+      function semaforoHTML(nivel) {
+        const clase = nivel === "verde" ? "v" : nivel === "amarillo" ? "a" : "r";
+        const texto = nivel === "verde" ? "Bien" : nivel === "amarillo" ? "Atención" : "Apoyo urgente";
+        return '<span class="semaforo"><i class="' + clase + '"></i>' + texto + "</span>";
+      }
+
+      /* ---------- Renderizadores ---------- */
+      const RENDER = {};
+
+      RENDER.panel = function () {
+        const esPadre = usuario.rol === "padre";
+        const hijos = alumnosVisibles();
+        let html = encabezado("Panel de control", esPadre
+          ? "El resumen de tus hijos en el Colegio Educ-IA Demo."
+          : "El pulso del Colegio Educ-IA Demo en una sola vista: " + new Date().toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + ".");
+        if (esPadre) {
+          html += '<div class="kpis">' + hijos.map(function (a) {
+            return '<div class="kpi"><small>' + esc(a.nombre) + '</small><div class="valor">' + a.prom.toFixed(1) + '</div><div class="detalle">' + esc(a.grupoNombre) + " · Asistencia " + a.asistencia + "% · Colegiatura: " + a.estadoPago + "</div></div>";
+          }).join("") + "</div>";
+          html += '<section class="tarjeta"><h2>Paquete del colegio</h2><p class="sub">El colegio tiene activo el paquete <strong>' + esc(PAQUETES[paqueteActivo].nombre) + "</strong> (" + esc(PAQUETES[paqueteActivo].enfoque) + '). Con él tu familia tiene acceso a los informes y al avance académico.</p></section>';
+          contenido.innerHTML = html;
+          return;
+        }
+        const riesgo = enRiesgo();
+        const porcCobranza = Math.round(100 * sumaCobros(COBROS.filter(function (c) { return c.estado === "Pagado"; })) / sumaCobros(COBROS));
+        html += '<div class="kpis">' +
+          '<div class="kpi"><small>Alumnos</small><div class="valor">36</div><div class="detalle">6 grupos · Primaria y Secundaria</div></div>' +
+          '<div class="kpi"><small>Promedio general</small><div class="valor">' + promGeneral().toFixed(1) + '</div><div class="detalle">Segundo trimestre</div></div>' +
+          '<div class="kpi"><small>Asistencia</small><div class="valor">' + asistenciaGeneral() + '%</div><div class="detalle">Promedio del colegio</div></div>' +
+          '<div class="kpi"><small>Cobranza del mes</small><div class="valor">' + porcCobranza + '%</div><div class="detalle">' + dinero(sumaCobros(COBROS.filter(function (c) { return c.estado === "Pagado"; }))) + ' cobrados</div></div>' +
+          '<div class="kpi"><small>Recibos vencidos</small><div class="valor">' + vencidos().length + '</div><div class="detalle">' + dinero(sumaCobros(vencidos())) + ' por recuperar</div></div>' +
+          '<div class="kpi"><small>Admisiones activas</small><div class="valor">' + ADMISIONES.filter(function (a) { return a.etapa !== "Inscrito"; }).length + '</div><div class="detalle">2 familias ya inscritas</div></div>' +
+          "</div>";
+        html += '<section class="tarjeta"><h2>Paquete activo: ' + esc(PAQUETES[paqueteActivo].nombre) + '</h2>' +
+          '<p class="sub">' + esc(PAQUETES[paqueteActivo].enfoque) + ". " + esc(PAQUETES[paqueteActivo].queHace) + '</p>' +
+          '<button class="btn secundario" id="panel-ir-paquetes">Ver los 4 paquetes</button></section>';
+        html += '<section class="tarjeta"><h2>Alertas de la semana</h2><p class="sub">Alumnos que necesitan atención académica o de asistencia, detectados con los datos del colegio.</p><div class="alerta-lista">';
+        riesgo.slice(0, 5).forEach(function (a) {
+          const motivo = a.prom < 7.5 ? "promedio de " + a.prom.toFixed(1) : "asistencia de " + a.asistencia + "%";
+          html += '<div class="alerta"><span class="icono">⚠️</span><div><strong>' + esc(a.nombre) + "</strong> (" + esc(a.grupoNombre) + ") — " + motivo + '.<br /><span style="color:var(--muted)">Sugerencia: avisar a su familia desde Informes a padres y dar seguimiento en Avance académico.</span></div></div>';
+        });
+        html += "</div></section>";
+        contenido.innerHTML = html;
+        $("panel-ir-paquetes").addEventListener("click", function () { irA("paquetes"); });
+      };
+
+      RENDER.paquetes = function () {
+        const esDireccion = usuario.rol === "direccion";
+        let html = encabezado("Paquetes", "Los 4 paquetes de Educ-IA son acumulativos: cada nivel incluye todo lo del anterior. " +
+          (esDireccion ? "Como Dirección, puedes activar el paquete del colegio; los módulos se bloquean o desbloquean al momento." : "Solo Dirección puede activar paquetes; tú puedes consultar qué incluye cada uno."));
+        html += '<div class="paquetes">';
+        PAQUETES.forEach(function (p, i) {
+          const estado = i === paqueteActivo ? '<span class="tag acento">Activo en tu colegio</span>'
+            : i < paqueteActivo ? '<span class="tag verde">Incluido en tu paquete</span>'
+            : '<span class="tag gris">No activo</span>';
+          html += '<article class="paquete' + (i === paqueteActivo ? " activo" : "") + '">' +
+            '<div class="nivel">Nivel ' + (i + 1) + " de 4</div><h3>" + esc(p.nombre) + "</h3>" +
+            '<div class="enfoque">' + esc(p.enfoque) + "</div>" +
+            "<p class='que-hace'>" + esc(p.queHace) + "</p>" +
+            '<div class="ejemplo"><strong>Ejemplo en un colegio</strong>' + esc(p.ejemplo) + "</div>" +
+            "<ul>" + p.incluye.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+            '<div class="pie">' + estado + "<br /><br />" +
+            (esDireccion
+              ? (i === paqueteActivo
+                ? '<button class="btn" disabled>Paquete activo</button>'
+                : '<button class="btn" data-activar="' + i + '">Activar ' + esc(p.nombre) + "</button>")
+              : '<button class="btn" disabled>Solo Dirección activa paquetes</button>') +
+            "</div></article>";
+        });
+        html += "</div>";
+        html += '<section class="tarjeta"><h2>Cómo se nota el cambio</h2><p class="sub">Al activar un paquete, el menú de la izquierda desbloquea sus módulos al momento. Si bajas de nivel, los módulos de los niveles superiores vuelven a mostrarse con candado. El colegio demo arranca en <strong>Esencial</strong> para que puedas mostrar la diferencia en vivo.</p></section>';
+        contenido.innerHTML = html;
+        contenido.querySelectorAll("[data-activar]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            paqueteActivo = parseInt(b.dataset.activar, 10);
+            if (!moduloDesbloqueado(MODULOS.find(function (m) { return m.id === moduloActual; }))) moduloActual = "paquetes";
+            irA("paquetes");
+          });
+        });
+      };
+
+      RENDER.control = function () {
+        let html = encabezado("Control escolar", "Alumnos, grupos y docentes del Colegio Educ-IA Demo: 36 alumnos en 6 grupos, atendidos por 8 docentes.");
+        html += '<div class="filtros"><div class="campo"><label for="f-buscar">Buscar alumno</label><input id="f-buscar" type="search" placeholder="Escribe un nombre…" /></div>' +
+          '<div class="campo"><label for="f-grupo">Grupo</label><select id="f-grupo"><option value="">Todos los grupos</option>' +
+          GRUPOS.map(function (g) { return '<option value="' + g.id + '">' + esc(g.nombre) + "</option>"; }).join("") + "</select></div></div>";
+        html += '<section class="tarjeta"><h2>Alumnos</h2><div class="tabla-wrap"><table><thead><tr><th>Alumno</th><th>Grupo</th><th>Nivel</th><th class="num">Asistencia</th><th>Colegiatura</th></tr></thead><tbody id="tabla-alumnos"></tbody></table></div><p class="vacio oculto" id="sin-alumnos">Ningún alumno coincide con la búsqueda.</p></section>';
+        html += '<div class="rejilla-2"><section class="tarjeta"><h2>Grupos</h2>' +
+          GRUPOS.map(function (g) {
+            const n = ALUMNOS.filter(function (a) { return a.grupo === g.id; }).length;
+            return '<div class="alerta" style="margin-bottom:.55rem"><div><strong>' + esc(g.nombre) + "</strong> — " + n + " alumnos<br /><span style='color:var(--muted)'>Titular: " + esc(DOCENTES[g.docente].nombre) + "</span></div></div>";
+          }).join("") + "</section>";
+        html += '<section class="tarjeta"><h2>Docentes</h2><div class="tabla-wrap"><table><thead><tr><th>Docente</th><th>Puesto</th><th>Grupo</th></tr></thead><tbody>' +
+          DOCENTES.map(function (d) { return "<tr><td>" + esc(d.nombre) + "</td><td>" + esc(d.puesto) + "</td><td>" + esc(d.grupo) + "</td></tr>"; }).join("") +
+          "</tbody></table></div></section></div>";
+        contenido.innerHTML = html;
+        function pintar() {
+          const q = $("f-buscar").value.trim().toLowerCase();
+          const g = $("f-grupo").value;
+          const lista = ALUMNOS.filter(function (a) {
+            return (g === "" || a.grupo === g) && (q === "" || a.nombre.toLowerCase().indexOf(q) !== -1);
+          });
+          $("tabla-alumnos").innerHTML = lista.map(function (a) {
+            return "<tr><td><strong>" + esc(a.nombre) + "</strong></td><td>" + esc(a.grupoNombre) + "</td><td>" + esc(a.nivel) + '</td><td class="num">' + a.asistencia + "%</td><td>" + tagPago(a.estadoPago) + "</td></tr>";
+          }).join("");
+          $("sin-alumnos").classList.toggle("oculto", lista.length > 0);
+        }
+        $("f-buscar").addEventListener("input", pintar);
+        $("f-grupo").addEventListener("change", pintar);
+        pintar();
+      };
+
+      RENDER.academico = function () {
+        const esPadre = usuario.rol === "padre";
+        const base = alumnosVisibles();
+        let html = encabezado("Avance académico", esPadre
+          ? "Calificaciones y asistencia de tus hijos en el segundo trimestre."
+          : "Calificaciones por materia, asistencia y alumnos en riesgo. La alerta se enciende con promedio menor a 7.5 o asistencia menor a 85%.");
+        if (!esPadre) {
+          html += '<div class="filtros"><div class="campo"><label for="a-grupo">Grupo</label><select id="a-grupo"><option value="">Todos los grupos</option>' +
+            GRUPOS.map(function (g) { return '<option value="' + g.id + '">' + esc(g.nombre) + "</option>"; }).join("") + "</select></div></div>";
+        }
+        html += '<section class="tarjeta"><div class="tabla-wrap"><table><thead><tr><th>Alumno</th><th>Grupo</th>' +
+          MATERIAS.map(function (m) { return '<th class="num">' + m + "</th>"; }).join("") +
+          '<th class="num">Promedio</th><th class="num">Asistencia</th><th>Estado</th></tr></thead><tbody id="tabla-notas"></tbody></table></div></section>';
+        contenido.innerHTML = html;
+        function pintar() {
+          const g = esPadre ? "" : $("a-grupo").value;
+          const lista = base.filter(function (a) { return g === "" || a.grupo === g; });
+          $("tabla-notas").innerHTML = lista.map(function (a) {
+            const riesgo = a.prom < 7.5 || a.asistencia < 85;
+            return "<tr><td><strong>" + esc(a.nombre) + "</strong></td><td>" + esc(a.grupoNombre) + "</td>" +
+              a.notas.map(function (n) { return '<td class="num">' + n.toFixed(1) + "</td>"; }).join("") +
+              '<td class="num"><strong>' + a.prom.toFixed(1) + '</strong></td><td class="num">' + a.asistencia + "%</td>" +
+              "<td>" + (riesgo ? '<span class="tag rojo">En riesgo</span>' : '<span class="tag verde">En curso</span>') + "</td></tr>";
+          }).join("");
+        }
+        if (!esPadre) $("a-grupo").addEventListener("change", pintar);
+        pintar();
+      };
+    </script>
+    <script>
+      "use strict";
+      /* ---------- Finanzas ---------- */
+      RENDER.finanzas = function () {
+        const cobrado = sumaCobros(COBROS.filter(function (c) { return c.estado === "Pagado"; }));
+        const porCobrar = sumaCobros(pendientes()) + sumaCobros(vencidos());
+        const maxMes = Math.max.apply(null, INGRESOS_MES.map(function (m) { return m.monto; }));
+        const ancho = 560, alto = 190, base = 160;
+        let barras = "";
+        INGRESOS_MES.forEach(function (m, i) {
+          const h = Math.round((m.monto / maxMes) * 120);
+          const x = 50 + i * 125;
+          barras += '<rect x="' + x + '" y="' + (base - h) + '" width="70" height="' + h + '" rx="6" fill="var(--accent)"></rect>' +
+            '<text x="' + (x + 35) + '" y="' + (base - h - 8) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$' + Math.round(m.monto / 1000) + 'k</text>' +
+            '<text x="' + (x + 35) + '" y="' + (base + 22) + '" text-anchor="middle" font-size="13" fill="var(--muted)">' + m.mes + "</text>";
+        });
+        let html = encabezado("Finanzas", "Ingresos por colegiaturas del Colegio Educ-IA Demo y el saldo por cobrar del mes.");
+        html += '<div class="kpis">' +
+          '<div class="kpi"><small>Cobrado en diciembre</small><div class="valor">' + dinero(cobrado) + '</div><div class="detalle">' + COBROS.filter(function (c) { return c.estado === "Pagado"; }).length + ' de 36 recibos pagados</div></div>' +
+          '<div class="kpi"><small>Por cobrar</small><div class="valor">' + dinero(porCobrar) + '</div><div class="detalle">' + pendientes().length + ' pendientes y ' + vencidos().length + ' vencidos</div></div>' +
+          '<div class="kpi"><small>Colegiatura Primaria</small><div class="valor">' + dinero(4200) + '</div><div class="detalle">Mensual por alumno</div></div>' +
+          '<div class="kpi"><small>Colegiatura Secundaria</small><div class="valor">' + dinero(5100) + '</div><div class="detalle">Mensual por alumno</div></div></div>';
+        html += '<section class="tarjeta"><h2>Ingresos por mes</h2><p class="sub">Colegiaturas cobradas, septiembre a diciembre (MXN).</p>' +
+          '<svg viewBox="0 0 ' + ancho + " " + alto + '" role="img" aria-label="Gráfica de barras de ingresos mensuales" style="width:100%;height:auto;max-width:560px">' +
+          '<line x1="30" y1="' + base + '" x2="' + (ancho - 20) + '" y2="' + base + '" stroke="var(--line)" stroke-width="2"></line>' + barras + "</svg></section>";
+        html += '<section class="tarjeta"><h2>Lectura del mes</h2><p>La cobranza de diciembre va por debajo de noviembre porque ' + vencidos().length + ' recibos están vencidos. Recuperarlos desde el módulo de Cobranza devolvería ' + dinero(sumaCobros(vencidos())) + ' al flujo del colegio antes del cierre de año.</p></section>';
+        contenido.innerHTML = html;
+      };
+
+      /* ---------- Cobranza ---------- */
+      RENDER.cobranza = function () {
+        let html = encabezado("Cobranza", "Recibos de colegiatura de diciembre con su folio y estado. Registrar un pago actualiza el saldo en esta sesión.");
+        html += '<div class="kpis">' +
+          '<div class="kpi"><small>Pendientes</small><div class="valor">' + pendientes().length + '</div><div class="detalle">' + dinero(sumaCobros(pendientes())) + '</div></div>' +
+          '<div class="kpi"><small>Vencidos</small><div class="valor">' + vencidos().length + '</div><div class="detalle">' + dinero(sumaCobros(vencidos())) + '</div></div>' +
+          '<div class="kpi"><small>Pagados</small><div class="valor">' + COBROS.filter(function (c) { return c.estado === "Pagado"; }).length + '</div><div class="detalle">' + dinero(sumaCobros(COBROS.filter(function (c) { return c.estado === "Pagado"; }))) + "</div></div></div>";
+        html += '<section class="tarjeta"><div class="tabla-wrap"><table><thead><tr><th>Folio</th><th>Alumno</th><th>Concepto</th><th class="num">Monto</th><th>Estado</th><th></th></tr></thead><tbody>' +
+          COBROS.map(function (c, i) {
+            return "<tr><td>" + c.folio + "</td><td><strong>" + esc(c.alumno) + "</strong><br /><small style='color:var(--muted)'>" + esc(c.grupo) + "</small></td><td>" + esc(c.concepto) + '</td><td class="num">' + dinero(c.monto) + "</td><td>" + tagPago(c.estado) + '</td><td>' +
+              (c.estado === "Pagado" ? '<span class="tag gris">Recibo emitido</span>' : '<button class="btn chico" data-pagar="' + i + '">Registrar pago</button>') + "</td></tr>";
+          }).join("") + "</tbody></table></div></section>";
+        contenido.innerHTML = html;
+        contenido.querySelectorAll("[data-pagar]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            COBROS[parseInt(b.dataset.pagar, 10)].estado = "Pagado";
+            const a = ALUMNOS.find(function (x) { return x.nombre === COBROS[parseInt(b.dataset.pagar, 10)].alumno; });
+            if (a) a.estadoPago = "Al corriente";
+            RENDER.cobranza();
+          });
+        });
+      };
+
+      /* ---------- Admisiones ---------- */
+      RENDER.admisiones = function () {
+        const etapas = ["Nuevo", "Contactado", "Visita", "Inscrito"];
+        let html = encabezado("Admisiones", "Tablero de familias interesadas por etapa, del primer contacto a la inscripción.");
+        html += '<div class="kanban">' + etapas.map(function (et) {
+          const lista = ADMISIONES.filter(function (a) { return a.etapa === et; });
+          return '<div class="columna"><h3>' + et + ' <span class="tag acento">' + lista.length + "</span></h3>" +
+            lista.map(function (a) {
+              return '<div class="ficha"><strong>' + esc(a.familia) + "</strong>" + esc(a.nivel) + "<br /><small>" + esc(a.contacto) + "</small></div>";
+            }).join("") + "</div>";
+        }).join("") + "</div>";
+        html += '<section class="tarjeta" style="margin-top:1.2rem"><h2>¿Y las que visitaron y no se inscribieron?</h2><p class="sub">El seguimiento a esas familias vive en <strong>Crecimiento (Grow)</strong>, del paquete <strong>IAvanza</strong>. Ahí el agente retoma el contacto y aplica la regla de descuentos.</p>' +
+          (paqueteActivo >= 1 ? '<button class="btn" id="adm-ir-grow">Ir a Crecimiento (Grow)</button>' : '<button class="btn secundario" id="adm-ir-paquetes">Ver el paquete IAvanza</button>') + "</section>";
+        contenido.innerHTML = html;
+        const g = $("adm-ir-grow"); if (g) g.addEventListener("click", function () { irA("crecimiento"); });
+        const p = $("adm-ir-paquetes"); if (p) p.addEventListener("click", function () { irA("paquetes"); });
+      };
+
+      /* ---------- Informes a padres ---------- */
+      RENDER.informes = function () {
+        const esPadre = usuario.rol === "padre";
+        const lista = alumnosVisibles();
+        let html = encabezado("Informes a padres", esPadre
+          ? "Los informes y mensajes del colegio para tu familia."
+          : "Redacta el informe de un alumno para su familia. El texto se genera con sus datos reales del colegio y queda listo para copiar y enviar por el canal que uses.");
+        if (esPadre) {
+          html += lista.map(function (a) {
+            return '<section class="tarjeta"><h2>Informe de ' + esc(a.nombre) + '</h2><p class="sub">' + esc(a.grupoNombre) + " · Segundo trimestre</p>" +
+              "<p>Promedio del trimestre: <strong>" + a.prom.toFixed(1) + "</strong>. Asistencia: <strong>" + a.asistencia + "%</strong>. Colegiatura: <strong>" + a.estadoPago + "</strong>.</p>" +
+              "<p style='margin-top:.5rem'>" + (a.prom >= 8.5 ? "Va muy bien: mantiene un desempeño destacado en sus materias." : a.prom >= 7.5 ? "Va en buen camino; con constancia en tareas puede subir su promedio este trimestre." : "Necesita apoyo cercano: recomendamos una reunión con su docente titular esta semana.") + "</p></section>";
+          }).join("");
+          contenido.innerHTML = html;
+          return;
+        }
+        html += '<section class="tarjeta"><h2>Generar informe</h2>' +
+          '<div class="campo"><label for="inf-alumno">Alumno</label><select id="inf-alumno">' +
+          ALUMNOS.map(function (a) { return '<option value="' + a.id + '">' + esc(a.nombre) + " — " + esc(a.grupoNombre) + "</option>"; }).join("") + "</select></div>" +
+          '<div class="campo"><label for="inf-tipo">Tipo de informe</label><select id="inf-tipo"><option value="progreso">Reporte de progreso</option><option value="riesgo">Aviso de apoyo académico</option><option value="pago">Recordatorio de colegiatura</option></select></div>' +
+          '<button class="btn" id="inf-generar">Generar mensaje</button>' +
+          '<div class="campo" style="margin-top:1rem"><label for="inf-texto">Mensaje para la familia</label><textarea id="inf-texto" rows="7" placeholder="Aquí aparecerá el mensaje generado…"></textarea></div>' +
+          '<button class="btn secundario" id="inf-copiar">Copiar mensaje</button> <span id="inf-ok" class="tag verde oculto">Copiado</span></section>';
+        contenido.innerHTML = html;
+        $("inf-generar").addEventListener("click", function () {
+          const a = ALUMNOS[parseInt($("inf-alumno").value, 10)];
+          const tipo = $("inf-tipo").value;
+          let texto;
+          if (tipo === "progreso") {
+            texto = "Estimada familia de " + a.nombre + ":\n\nLe compartimos el avance del segundo trimestre en " + a.grupoNombre + ". Su promedio es de " + a.prom.toFixed(1) + " y su asistencia de " + a.asistencia + "%.\n\n" + (a.prom >= 8.5 ? "Felicidades: su desempeño es destacado. Seguiremos reforzando sus fortalezas." : "Vamos por buen camino. Recomendamos mantener la rutina de tareas en casa para cerrar el trimestre aún mejor.") + "\n\nGracias por su confianza.\nColegio Educ-IA Demo";
+          } else if (tipo === "riesgo") {
+            texto = "Estimada familia de " + a.nombre + ":\n\nQueremos trabajar en equipo: su promedio actual es de " + a.prom.toFixed(1) + " y su asistencia de " + a.asistencia + "%. Para apoyarle, le proponemos una reunión con su docente titular esta semana y un plan corto de regularización.\n\nEstamos para ayudarles.\nColegio Educ-IA Demo";
+          } else {
+            texto = "Estimada familia de " + a.nombre + ":\n\nLe recordamos que la colegiatura de diciembre (" + dinero(a.colegiatura) + ") se encuentra " + (a.estadoPago === "Vencido" ? "vencida" : "pendiente de pago") + ". Puede liquidarla en la oficina del colegio o pedir su referencia de pago respondiendo a este mensaje.\n\nGracias por su apoyo.\nColegio Educ-IA Demo";
+          }
+          $("inf-texto").value = texto;
+        });
+        $("inf-copiar").addEventListener("click", function () {
+          const t = $("inf-texto");
+          t.select();
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value);
+          else document.execCommand("copy");
+          $("inf-ok").classList.remove("oculto");
+          setTimeout(function () { $("inf-ok").classList.add("oculto"); }, 2000);
+        });
+      };
+
+      /* ---------- Crecimiento (Grow) — paquete IAvanza ---------- */
+      RENDER.crecimiento = function () {
+        let html = encabezado("Crecimiento (Grow)", "Seguimiento a las familias que visitaron el colegio y todavía no se han inscrito. El agente retoma el contacto, registra la respuesta y aplica la regla de descuentos.");
+        html += '<section class="tarjeta"><h2>Regla de descuentos</h2><p class="sub" style="margin-bottom:0">Hasta <strong>10%</strong> de descuento, el agente lo autoriza solo. Más de <strong>10%</strong>, la solicitud queda <strong>pendiente de autorización de Dirección</strong> antes de ofrecerse a la familia.</p></section>';
+        html += '<section class="tarjeta"><h2>Familias en seguimiento</h2><div class="tabla-wrap"><table><thead><tr><th>Familia</th><th>Nivel</th><th>Visitó</th><th>Interés</th><th>Estado</th><th>Nota del agente</th></tr></thead><tbody>' +
+          CRECIMIENTO.map(function (f) {
+            return "<tr><td><strong>" + esc(f.familia) + "</strong></td><td>" + esc(f.nivel) + "</td><td>" + esc(f.visita) + " (hace " + f.dias + " días)</td><td>" +
+              (f.interes === "Alto" ? '<span class="tag verde">Alto</span>' : f.interes === "Medio" ? '<span class="tag ambar">Medio</span>' : '<span class="tag gris">Bajo</span>') +
+              "</td><td>" + esc(f.estado) + "</td><td>" + esc(f.nota) + "</td></tr>";
+          }).join("") + "</tbody></table></div></section>";
+        html += '<section class="tarjeta"><h2>Solicitar un descuento</h2><p class="sub">Elige la familia y el porcentaje. Grow aplica la regla al momento.</p>' +
+          '<div class="rejilla-2"><div class="campo"><label for="grow-familia">Familia</label><select id="grow-familia">' +
+          CRECIMIENTO.map(function (f, i) { return '<option value="' + i + '">' + esc(f.familia) + " — " + esc(f.nivel) + "</option>"; }).join("") + "</select></div>" +
+          '<div class="campo"><label for="grow-desc">Descuento solicitado (%)</label><input id="grow-desc" type="number" min="1" max="60" value="10" /></div></div>' +
+          '<button class="btn" id="grow-aplicar">Aplicar regla de descuento</button><div class="resultado" id="grow-resultado" role="status"></div></section>';
+        html += '<section class="tarjeta"><h2>Autorizaciones de Dirección</h2><div id="grow-autorizaciones"></div></section>';
+        contenido.innerHTML = html;
+
+        function pintarAutorizaciones() {
+          const caja = $("grow-autorizaciones");
+          if (autorizaciones.length === 0) {
+            caja.innerHTML = '<p class="vacio">No hay solicitudes pendientes ni recientes en esta sesión.</p>';
+            return;
+          }
+          caja.innerHTML = autorizaciones.map(function (s, i) {
+            return '<div class="alerta" style="margin-bottom:.55rem"><div style="flex:1"><strong>' + esc(s.familia) + "</strong> — descuento del " + s.porcentaje + "% en colegiatura de " + esc(s.nivel) + ".<br /><span style='color:var(--muted)'>Estado: " + esc(s.estado) + "</span></div>" +
+              (s.estado === "Pendiente de autorización" && usuario.rol === "direccion"
+                ? '<span><button class="btn chico" data-aut="' + i + '">Autorizar</button> <button class="btn chico peligro" data-rech="' + i + '">Rechazar</button></span>'
+                : s.estado === "Pendiente de autorización" ? '<span class="tag ambar">Esperando a Dirección</span>' : "") + "</div>";
+          }).join("");
+          caja.querySelectorAll("[data-aut]").forEach(function (b) {
+            b.addEventListener("click", function () { autorizaciones[parseInt(b.dataset.aut, 10)].estado = "Autorizado por Dirección"; pintarAutorizaciones(); });
+          });
+          caja.querySelectorAll("[data-rech]").forEach(function (b) {
+            b.addEventListener("click", function () { autorizaciones[parseInt(b.dataset.rech, 10)].estado = "Rechazado por Dirección"; pintarAutorizaciones(); });
+          });
+        }
+        pintarAutorizaciones();
+
+        $("grow-aplicar").addEventListener("click", function () {
+          const f = CRECIMIENTO[parseInt($("grow-familia").value, 10)];
+          const pct = parseFloat($("grow-desc").value);
+          const r = $("grow-resultado");
+          if (isNaN(pct) || pct <= 0) { r.className = "resultado pendiente"; r.textContent = "Escribe un porcentaje válido mayor a cero."; return; }
+          if (pct <= 10) {
+            r.className = "resultado ok";
+            r.textContent = "✓ Autorizado automáticamente: el descuento del " + pct + "% para " + f.familia + " está dentro del límite del 10%. Grow puede ofrecerlo a la familia en el siguiente mensaje de seguimiento.";
+          } else {
+            autorizaciones.unshift({ familia: f.familia, nivel: f.nivel, porcentaje: pct, estado: "Pendiente de autorización" });
+            r.className = "resultado pendiente";
+            r.textContent = "⏸ Pendiente de autorización: el descuento del " + pct + "% supera el límite del 10%. La solicitud quedó registrada abajo para que Dirección la autorice o la rechace antes de ofrecerla a " + f.familia + ".";
+            pintarAutorizaciones();
+          }
+        });
+      };
+    </script>
+    <script>
+      "use strict";
+      /* ---------- Personal — paquete Integral ---------- */
+      RENDER.personal = function () {
+        const todo = DOCENTES.map(function (d) { return { nombre: d.nombre, puesto: d.puesto, area: d.grupo, antiguedad: d.antiguedad, estado: d.estado }; }).concat(PERSONAL_EXTRA);
+        let html = encabezado("Gestión de personal", "Plantilla completa del Colegio Educ-IA Demo: 8 docentes y el equipo administrativo y de servicios.");
+        html += '<div class="kpis">' +
+          '<div class="kpi"><small>Personal total</small><div class="valor">' + todo.length + '</div><div class="detalle">8 docentes y ' + PERSONAL_EXTRA.length + ' administrativos</div></div>' +
+          '<div class="kpi"><small>Alumnos por docente</small><div class="valor">4.5</div><div class="detalle">36 alumnos entre 8 docentes</div></div>' +
+          '<div class="kpi"><small>Activos</small><div class="valor">' + todo.length + '</div><div class="detalle">Sin vacantes abiertas</div></div></div>';
+        html += '<section class="tarjeta"><div class="tabla-wrap"><table><thead><tr><th>Nombre</th><th>Puesto</th><th>Área / Grupo</th><th>Antigüedad</th><th>Estado</th></tr></thead><tbody>' +
+          todo.map(function (p) { return "<tr><td><strong>" + esc(p.nombre) + "</strong></td><td>" + esc(p.puesto) + "</td><td>" + esc(p.area) + "</td><td>" + esc(p.antiguedad) + '</td><td><span class="tag verde">' + esc(p.estado) + "</span></td></tr>"; }).join("") +
+          "</tbody></table></div></section>";
+        contenido.innerHTML = html;
+      };
+
+      /* ---------- Bienestar escolar — paquete Integral ---------- */
+      RENDER.bienestar = function () {
+        const conteo = { verde: 0, amarillo: 0, rojo: 0 };
+        ALUMNOS.forEach(function (a) { conteo[a.bienestar]++; });
+        let html = encabezado("Bienestar escolar", "Semáforo por alumno a partir de su promedio y su asistencia. Verde: va bien. Amarillo: atención. Rojo: apoyo urgente y aviso a la familia.");
+        html += '<div class="kpis">' +
+          '<div class="kpi"><small>🟢 Bien</small><div class="valor">' + conteo.verde + '</div><div class="detalle">Alumnos sin alertas</div></div>' +
+          '<div class="kpi"><small>🟡 Atención</small><div class="valor">' + conteo.amarillo + '</div><div class="detalle">Seguimiento del tutor</div></div>' +
+          '<div class="kpi"><small>🔴 Apoyo urgente</small><div class="valor">' + conteo.rojo + '</div><div class="detalle">Reunión con la familia</div></div></div>';
+        html += '<div class="filtros"><div class="campo"><label for="b-filtro">Ver</label><select id="b-filtro"><option value="">Todos los alumnos</option><option value="rojo">Solo apoyo urgente</option><option value="amarillo">Solo atención</option><option value="verde">Solo bien</option></select></div></div>';
+        html += '<section class="tarjeta"><div class="tabla-wrap"><table><thead><tr><th>Alumno</th><th>Grupo</th><th class="num">Promedio</th><th class="num">Asistencia</th><th>Semáforo</th><th>Acción sugerida</th></tr></thead><tbody id="tabla-bienestar"></tbody></table></div></section>';
+        contenido.innerHTML = html;
+        function pintar() {
+          const f = $("b-filtro").value;
+          const lista = ALUMNOS.filter(function (a) { return f === "" || a.bienestar === f; });
+          $("tabla-bienestar").innerHTML = lista.map(function (a) {
+            const accion = a.bienestar === "rojo" ? "Citar a la familia esta semana y plan de apoyo con su docente."
+              : a.bienestar === "amarillo" ? "Revisar tareas y ánimo con el alumno; observar dos semanas."
+              : "Sin acción: mantener el reconocimiento a su avance.";
+            return "<tr><td><strong>" + esc(a.nombre) + "</strong></td><td>" + esc(a.grupoNombre) + '</td><td class="num">' + a.prom.toFixed(1) + '</td><td class="num">' + a.asistencia + "%</td><td>" + semaforoHTML(a.bienestar) + "</td><td>" + accion + "</td></tr>";
+          }).join("");
+        }
+        $("b-filtro").addEventListener("change", pintar);
+        pintar();
+      };
+
+      /* ---------- Prisma — tutor con IA (básico en Integral, completo en Piloto IA) ---------- */
+      function respuestaPrisma(pregunta, completo) {
+        const q = pregunta.toLowerCase();
+        if (q.indexOf("fraccion") !== -1 || q.indexOf("fracción") !== -1)
+          return "Claro, vamos paso a paso. Una fracción representa partes de un todo: el número de abajo (denominador) dice en cuántas partes iguales se divide, y el de arriba (numerador) cuántas tomas.\n\nEjemplo: en 3/4 de una pizza, la pizza se divide en 4 partes y tomas 3.\n\nPractica: si tienes 1/2 + 1/4, primero convierte 1/2 a 2/4 y luego suma: 2/4 + 1/4 = 3/4. ¿Quieres otro ejercicio?";
+        if (q.indexOf("ecuacion") !== -1 || q.indexOf("ecuación") !== -1 || q.indexOf("despej") !== -1)
+          return "Una ecuación es una balanza: lo que haces de un lado, lo haces del otro.\n\nEjemplo: x + 5 = 12. Para despejar x, resta 5 en ambos lados: x = 12 − 5 = 7.\n\nComprueba: 7 + 5 = 12. ✓\n\nIntenta tú: x − 3 = 9. ¿Cuánto vale x?";
+        if (q.indexOf("fotosintesis") !== -1 || q.indexOf("fotosíntesis") !== -1 || q.indexOf("planta") !== -1)
+          return "La fotosíntesis es el proceso con el que las plantas fabrican su alimento: usan la luz del sol, el agua y el dióxido de carbono, y producen glucosa (su comida) y oxígeno, que liberan al aire.\n\nPor eso las plantas son tan importantes: casi todo el oxígeno que respiramos viene de ahí. ¿Quieres que lo repasemos con un dibujo descrito paso a paso?";
+        if (q.indexOf("verbo") !== -1 || q.indexOf("ingles") !== -1 || q.indexOf("inglés") !== -1 || q.indexOf("english") !== -1)
+          return "En inglés, el presente simple se usa para rutinas: \"She plays soccer on Saturdays.\" Fíjate: con he, she o it, el verbo lleva -s (plays, reads, watches).\n\nPractica: completa \"He ___ (read) a book every night.\" La respuesta es \"reads\". ¿Seguimos con otra?";
+        if (q.indexOf("guerra") !== -1 || q.indexOf("independencia") !== -1 || q.indexOf("historia") !== -1)
+          return "La Independencia de México comenzó el 16 de septiembre de 1810 con el Grito de Dolores de Miguel Hidalgo, y se consumó el 27 de septiembre de 1821 con la entrada del Ejército Trigarante a la Ciudad de México.\n\nDato clave: duró 11 años y participaron también Morelos, Guerrero e Iturbide. ¿Quieres una línea de tiempo corta para tu cuaderno?";
+        if (q.indexOf("hola") !== -1 || q.indexOf("quien eres") !== -1 || q.indexOf("quién eres") !== -1)
+          return "Hola, soy Prisma, tu tutor de Educ-IA. Te explico a tu ritmo, con ejemplos y ejercicios cortos. Pregúntame de fracciones, ecuaciones, fotosíntesis, inglés o historia, y avanzamos paso a paso.";
+        if (!completo)
+          return "Con Prisma básico te ayudo con explicaciones paso a paso de fracciones, ecuaciones, fotosíntesis, verbos en inglés e Independencia de México. Escríbeme uno de esos temas y lo vemos con un ejemplo.\n\nCon el paquete Piloto IA, Prisma completo además arma planes de estudio por alumno y detecta en qué tema se atora cada quien.";
+        return "Buena pregunta. Vamos por partes: primero dime qué parte no te queda clara y te la explico con un ejemplo corto, luego practicamos con un ejercicio y al final te hago una mini pregunta para comprobar que quedó.\n\nTip de Prisma completo: puedo armarte un plan de estudio de la semana con tus temas pendientes y avisar a tu docente dónde te atoraste.";
+      }
+      RENDER.prisma = function () {
+        const completo = paqueteActivo >= 3;
+        let html = encabezado("Prisma — Tutor con IA", completo
+          ? "Prisma completo (Piloto IA): conoce a cada alumno, explica a su ritmo, detecta dónde se atora y arma planes de estudio."
+          : "Prisma básico (Integral): el tutor con IA que explica paso a paso. Con Piloto IA se desbloquea Prisma completo, con planes de estudio por alumno.");
+        html += '<section class="tarjeta"><div class="chips">' +
+          ["¿Cómo sumo fracciones?", "Explícame las ecuaciones", "¿Qué es la fotosíntesis?", "Verbos en inglés", "La Independencia de México"].map(function (c) {
+            return '<button class="chip" data-pregunta="' + esc(c) + '">' + esc(c) + "</button>";
+          }).join("") + "</div>" +
+          '<div class="chat" id="chat-prisma"></div>' +
+          '<form class="chat-form" id="form-prisma"><input id="inp-prisma" type="text" placeholder="Pregunta a Prisma…" autocomplete="off" /><button class="btn" type="submit">Preguntar</button></form></section>';
+        contenido.innerHTML = html;
+        const chat = $("chat-prisma");
+        function pintar() {
+          chat.innerHTML = mensajesPrisma.length === 0
+            ? '<div class="msg ia">Hola, soy Prisma. Pregúntame un tema y te lo explico paso a paso, a tu ritmo.</div>'
+            : mensajesPrisma.map(function (m) { return '<div class="msg ' + m.de + '">' + esc(m.texto) + "</div>"; }).join("");
+          chat.scrollTop = chat.scrollHeight;
+        }
+        function enviar(texto) {
+          const t = (texto || $("inp-prisma").value).trim();
+          if (!t) return;
+          mensajesPrisma.push({ de: "usuario", texto: t });
+          mensajesPrisma.push({ de: "ia", texto: respuestaPrisma(t, completo) });
+          $("inp-prisma").value = "";
+          pintar();
+        }
+        $("form-prisma").addEventListener("submit", function (e) { e.preventDefault(); enviar(); });
+        contenido.querySelectorAll("[data-pregunta]").forEach(function (b) {
+          b.addEventListener("click", function () { enviar(b.dataset.pregunta); });
+        });
+        pintar();
+      };
+
+      /* ---------- Oráculo — Piloto IA ---------- */
+      function respuestaOraculo(pregunta) {
+        const q = pregunta.toLowerCase();
+        if (q.indexOf("riesgo") !== -1 || q.indexOf("reprob") !== -1 || q.indexOf("atencion") !== -1 || q.indexOf("atención") !== -1) {
+          const r = enRiesgo();
+          return "Hay " + r.length + " alumnos que necesitan atención (promedio menor a 7.5 o asistencia menor a 85%):\n\n" +
+            r.map(function (a) { return "• " + a.nombre + " (" + a.grupoNombre + "): promedio " + a.prom.toFixed(1) + ", asistencia " + a.asistencia + "%"; }).join("\n") +
+            "\n\nTodos aparecen con su semáforo en Bienestar escolar.";
+        }
+        if (q.indexOf("promedio") !== -1 && (q.indexOf("grupo") !== -1 || q.indexOf("mejor") !== -1 || q.indexOf("peor") !== -1)) {
+          const porGrupo = GRUPOS.map(function (g) {
+            const lista = ALUMNOS.filter(function (a) { return a.grupo === g.id; });
+            return { nombre: g.nombre, prom: Math.round(promedio(lista.map(function (a) { return a.prom; })) * 10) / 10 };
+          }).sort(function (a, b) { return b.prom - a.prom; });
+          return "Promedio por grupo, del mejor al más bajo:\n\n" + porGrupo.map(function (g) { return "• " + g.nombre + ": " + g.prom.toFixed(1); }).join("\n") +
+            "\n\nEl grupo más fuerte es " + porGrupo[0].nombre + " y el que más apoyo necesita es " + porGrupo[porGrupo.length - 1].nombre + ".";
+        }
+        if (q.indexOf("promedio") !== -1)
+          return "El promedio general del colegio en el segundo trimestre es " + promGeneral().toFixed(1) + ". Primaria y Secundaria se pueden comparar por grupo en Avance académico.";
+        if (q.indexOf("asistencia") !== -1)
+          return "La asistencia promedio del colegio es " + asistenciaGeneral() + "%. Los grupos la registran a diario y los alumnos por debajo de 85% aparecen en las alertas del Panel de control.";
+        if (q.indexOf("cobranza") !== -1 || q.indexOf("vencid") !== -1 || q.indexOf("debe") !== -1 || q.indexOf("deben") !== -1) {
+          const v = vencidos(), p = pendientes();
+          return "En diciembre hay " + v.length + " recibos vencidos por " + dinero(sumaCobros(v)) + " y " + p.length + " pendientes por " + dinero(sumaCobros(p)) + ".\n\nLos vencidos son de: " + v.map(function (c) { return c.alumno; }).join(", ") + ".\n\nDesde Cobranza puedes registrar los pagos conforme lleguen.";
+        }
+        if (q.indexOf("reinscri") !== -1 || q.indexOf("inscri") !== -1 || q.indexOf("admision") !== -1) {
+          const insc = ADMISIONES.filter(function (a) { return a.etapa === "Inscrito"; }).length;
+          const visita = CRECIMIENTO.length;
+          return "En Admisiones hay " + ADMISIONES.length + " familias en el tablero y " + insc + " ya inscritas. Además, " + visita + " familias visitaron el colegio y aún no se inscriben: están en seguimiento en Crecimiento (Grow), y es ahí donde más conviene trabajar la reinscripción y el cierre de inscripciones este mes.";
+        }
+        if (q.indexOf("docente") !== -1 || q.indexOf("maestro") !== -1 || q.indexOf("personal") !== -1)
+          return "El colegio tiene 8 docentes y " + PERSONAL_EXTRA.length + " personas de administración y servicios, " + (8 + PERSONAL_EXTRA.length) + " en total, sin vacantes abiertas. El detalle por grupo está en Personal y en Control escolar.";
+        if (q.indexOf("bienestar") !== -1 || q.indexOf("felic") !== -1 || q.indexOf("animo") !== -1 || q.indexOf("ánimo") !== -1) {
+          const c = { verde: 0, amarillo: 0, rojo: 0 };
+          ALUMNOS.forEach(function (a) { c[a.bienestar]++; });
+          return "El semáforo de bienestar marca " + c.verde + " alumnos en verde (bien), " + c.amarillo + " en amarillo (atención) y " + c.rojo + " en rojo (apoyo urgente). Los casos en rojo se atienden citando a la familia esta misma semana.";
+        }
+        if (q.indexOf("ingreso") !== -1 || q.indexOf("finanza") !== -1 || q.indexOf("dinero") !== -1 || q.indexOf("rentab") !== -1)
+          return "Los ingresos por colegiaturas fueron: " + INGRESOS_MES.map(function (m) { return m.mes + " " + dinero(m.monto); }).join(", ") + ". Diciembre bajó porque " + vencidos().length + " recibos siguen vencidos; recuperarlos suma " + dinero(sumaCobros(vencidos())) + " al mes.";
+        if (q.indexOf("alumno") !== -1 || q.indexOf("cuantos") !== -1 || q.indexOf("cuántos") !== -1)
+          return "El Colegio Educ-IA Demo tiene 36 alumnos en 6 grupos (3 de Primaria y 3 de Secundaria), con 8 docentes. Puedes ver el detalle completo en Control escolar.";
+        return "Puedo responder con los datos de tu colegio. Prueba preguntarme:\n\n• ¿Qué alumnos necesitan atención?\n• ¿Cuál es el mejor grupo por promedio?\n• ¿Cómo va la cobranza de diciembre?\n• ¿Por qué bajaron los ingresos?\n• ¿Cómo está el bienestar de los alumnos?\n• ¿Qué familias visitaron y no se han inscrito?";
+      }
+      RENDER.oraculo = function () {
+        let html = encabezado("Oráculo", "Pregunta en lenguaje natural sobre los datos de tu colegio y Oráculo responde con esos datos, no con generalidades.");
+        html += '<section class="tarjeta"><div class="chips">' +
+          ["¿Qué alumnos necesitan atención?", "¿Cuál es el mejor grupo por promedio?", "¿Cómo va la cobranza de diciembre?", "¿Por qué bajaron los ingresos?", "¿Cómo está el bienestar de los alumnos?", "¿Qué familias visitaron y no se han inscrito?"].map(function (c) {
+            return '<button class="chip" data-pregunta="' + esc(c) + '">' + esc(c) + "</button>";
+          }).join("") + "</div>" +
+          '<div class="chat" id="chat-oraculo"></div>' +
+          '<form class="chat-form" id="form-oraculo"><input id="inp-oraculo" type="text" placeholder="Pregunta a Oráculo sobre tu colegio…" autocomplete="off" /><button class="btn" type="submit">Preguntar</button></form></section>';
+        contenido.innerHTML = html;
+        const chat = $("chat-oraculo");
+        function pintar() {
+          chat.innerHTML = mensajesOraculo.length === 0
+            ? '<div class="msg ia">Soy Oráculo. Pregúntame por promedios, cobranza, bienestar, admisiones o personal, y te respondo con los datos del Colegio Educ-IA Demo.</div>'
+            : mensajesOraculo.map(function (m) { return '<div class="msg ' + m.de + '">' + esc(m.texto) + "</div>"; }).join("");
+          chat.scrollTop = chat.scrollHeight;
+        }
+        function enviar(texto) {
+          const t = (texto || $("inp-oraculo").value).trim();
+          if (!t) return;
+          mensajesOraculo.push({ de: "usuario", texto: t });
+          mensajesOraculo.push({ de: "ia", texto: respuestaOraculo(t) });
+          $("inp-oraculo").value = "";
+          pintar();
+        }
+        $("form-oraculo").addEventListener("submit", function (e) { e.preventDefault(); enviar(); });
+        contenido.querySelectorAll("[data-pregunta]").forEach(function (b) {
+          b.addEventListener("click", function () { enviar(b.dataset.pregunta); });
+        });
+        pintar();
+      };
+
+      /* ---------- Equipo IA — Piloto IA ---------- */
+      const AGENTES = [
+        { nombre: "Nico", tarea: "Suplencias", desc: "Busca docente disponible, reacomoda horarios y avisa a los grupos afectados." },
+        { nombre: "Gala", tarea: "Eventos y graduación", desc: "Arma el programa, la lista de invitados y los pendientes del evento." },
+        { nombre: "Vera", tarea: "Vacantes", desc: "Publica la vacante, filtra currículums y agenda entrevistas con Dirección." },
+        { nombre: "Memo", tarea: "Consejo para Dirección", desc: "Resume la semana del colegio y señala lo que requiere decisión." },
+        { nombre: "Clara", tarea: "Cobranza amable", desc: "Envía recordatorios de pago con tono cordial y registra las respuestas." }
+      ];
+      RENDER.equipo = function () {
+        let html = encabezado("Equipo IA", "Delega tareas a los agentes de Educ-IA. Cada agente trabaja dentro de sus permisos y reporta aquí el resultado.");
+        html += '<div class="rejilla-3" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:1.2rem">' +
+          AGENTES.map(function (a) {
+            return '<section class="tarjeta" style="margin-bottom:0"><h3>' + esc(a.nombre) + ' <span class="tag oro">' + esc(a.tarea) + "</span></h3><p style='color:var(--muted);font-size:.93rem'>" + esc(a.desc) + "</p></section>";
+          }).join("") + "</div>";
+        html += '<section class="tarjeta"><h2>Delegar una tarea</h2>' +
+          '<div class="rejilla-2"><div class="campo"><label for="eq-agente">Agente</label><select id="eq-agente">' +
+          AGENTES.map(function (a) { return "<option>" + esc(a.nombre) + " — " + esc(a.tarea) + "</option>"; }).join("") + "</select></div>" +
+          '<div class="campo"><label for="eq-tarea">Tarea</label><input id="eq-tarea" type="text" placeholder="Ej. Cubrir la suplencia de 2° A mañana" /></div></div>' +
+          '<button class="btn" id="eq-delegar">Delegar tarea</button></section>';
+        html += '<section class="tarjeta"><h2>Tareas delegadas</h2><div id="eq-lista"></div></section>';
+        contenido.innerHTML = html;
+        function pintar() {
+          $("eq-lista").innerHTML = tareasIA.length === 0
+            ? '<p class="vacio">Todavía no delegas tareas en esta sesión. Una suplencia que normalmente toma 47 minutos, Nico la resuelve sin hacer una sola llamada.</p>'
+            : tareasIA.map(function (t) {
+                return '<div class="alerta" style="margin-bottom:.55rem"><div style="flex:1"><strong>' + esc(t.agente) + "</strong> — " + esc(t.tarea) + '<br /><span style="color:var(--muted)">' + esc(t.resultado) + "</span></div>" +
+                  (t.estado === "Completada" ? '<span class="tag verde">Completada</span>' : '<span class="tag ambar">En curso</span>') + "</div>";
+              }).join("");
+        }
+        pintar();
+        $("eq-delegar").addEventListener("click", function () {
+          const agente = $("eq-agente").value.split(" — ")[0];
+          const tarea = $("eq-tarea").value.trim();
+          if (!tarea) { $("eq-tarea").focus(); return; }
+          const nueva = { agente: agente, tarea: tarea, estado: "En curso", resultado: "El agente está trabajando en la tarea dentro de sus permisos…" };
+          tareasIA.unshift(nueva);
+          $("eq-tarea").value = "";
+          pintar();
+          setTimeout(function () {
+            nueva.estado = "Completada";
+            nueva.resultado = agente === "Nico" ? "Suplencia cubierta: se reacomodó el horario, se avisó a los grupos por la app y quedó registrado en Control escolar."
+              : agente === "Gala" ? "Evento organizado: programa armado, invitados confirmados y lista de pendientes enviada a Dirección."
+              : agente === "Vera" ? "Vacante publicada y primeros perfiles filtrados; entrevistas propuestas para esta semana."
+              : agente === "Memo" ? "Resumen listo: lo urgente es la cobranza vencida y los alumnos en rojo de bienestar; el detalle quedó en el Panel."
+              : "Recordatorios enviados con tono amable; las respuestas de las familias quedaron registradas en Cobranza.";
+            if (moduloActual === "equipo") pintar();
+          }, 1600);
+        });
+      };
+
+      /* ---------- Apps a medida — Piloto IA ---------- */
+      RENDER.apps = function () {
+        let html = encabezado("Apps a medida", "Crea herramientas propias para tu colegio a partir de los módulos de Educ-IA, sin programar.");
+        html += '<section class="tarjeta"><h2>Nueva app</h2>' +
+          '<div class="rejilla-2"><div class="campo"><label for="app-nombre">Nombre de la app</label><input id="app-nombre" type="text" placeholder="Ej. Control de comedor" /></div>' +
+          '<div class="campo"><label for="app-base">Módulo base</label><select id="app-base"><option>Control escolar</option><option>Avance académico</option><option>Finanzas</option><option>Cobranza</option><option>Admisiones</option><option>Bienestar escolar</option></select></div></div>' +
+          '<div class="campo"><label for="app-desc">¿Qué debe hacer?</label><textarea id="app-desc" rows="3" placeholder="Describe en una frase qué problema resuelve…"></textarea></div>' +
+          '<button class="btn" id="app-crear">Crear app</button></section>';
+        html += '<div class="rejilla-3" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))" id="apps-lista"></div>';
+        contenido.innerHTML = html;
+        function pintar() {
+          $("apps-lista").innerHTML = appsCreadas.map(function (a) {
+            return '<section class="tarjeta" style="margin-bottom:0"><h3>' + esc(a.nombre) + '</h3><p style="color:var(--muted);font-size:.93rem;margin-bottom:.5rem">' + esc(a.desc) + '</p><span class="tag acento">Base: ' + esc(a.base) + '</span> <span class="tag verde">Activa</span></section>';
+          }).join("");
+        }
+        pintar();
+        $("app-crear").addEventListener("click", function () {
+          const nombre = $("app-nombre").value.trim();
+          const desc = $("app-desc").value.trim();
+          if (!nombre) { $("app-nombre").focus(); return; }
+          appsCreadas.unshift({ nombre: nombre, desc: desc || "Herramienta creada por Dirección para el colegio.", base: $("app-base").value });
+          $("app-nombre").value = ""; $("app-desc").value = "";
+          pintar();
+        });
+      };
+    </script>
+  </body>
+</html>
+
