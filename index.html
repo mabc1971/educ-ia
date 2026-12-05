@@ -229,6 +229,17 @@
       }
       .chip:hover { border-color: var(--accent); color: var(--accent); }
 
+      /* ---------- Guía de módulos ---------- */
+      .guia-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+      .guia-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.15rem; display: flex; flex-direction: column; gap: .55rem; }
+      .guia-card h3 { font-size: 1.18rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+      .guia-card h4 { margin: .35rem 0 .15rem; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+      .guia-card ul { margin: 0; padding-left: 1.1rem; font-size: .92rem; }
+      .guia-card ul li { margin-bottom: .22rem; }
+      .guia-card .dolor { background: var(--red-soft); border-radius: 10px; padding: .6rem .75rem; font-size: .92rem; }
+      .guia-card .beneficio { background: var(--green-soft); border-radius: 10px; padding: .6rem .75rem; font-size: .92rem; }
+      .guia-card .frase { font-style: italic; font-size: .95rem; border-left: 3px solid var(--accent); padding-left: .75rem; }
+      .guia-card .pie-guia { margin-top: auto; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
       .filtros { display: flex; flex-wrap: wrap; gap: .7rem; margin-bottom: 1rem; }
       .filtros .campo { margin-bottom: 0; flex: 1 1 200px; }
       .vacio { color: var(--muted); padding: 1rem 0; }
@@ -438,50 +449,167 @@
         { mes: "Nov", monto: 151200 }, { mes: "Dic", monto: 138900 }
       ];
 
-      /* ---------- Paquetes acumulativos ---------- */
+      /* ---------- Paquetes acumulativos (guía de venta Cerebro) ----------
+         Esencial = Core · IAvanza = Plus · Integral = 360 · Piloto IA = Autonomous.
+         Cada paquete incluye todo lo del anterior. */
       const PAQUETES = [
         {
-          nombre: "Esencial", enfoque: "Aula — lo fundamental para operar",
-          queHace: "Centraliza la gestión diaria del colegio: lo académico, las familias, las finanzas, las admisiones y la operación, todo en el mismo sistema.",
-          ejemplo: "Das de alta a un alumno y gestionas su expediente, su asistencia y sus colegiaturas desde el mismo sistema.",
-          incluye: ["Panel de control", "Control escolar", "Avance académico", "Finanzas", "Cobranza", "Admisiones", "Informes a padres"]
+          nombre: "Esencial", enfoque: "Aula — operar el colegio sin papeles",
+          queHace: "Todo Core de Cerebro: ClassGuru para lo académico y Finanzas para cobrar sin perseguir a nadie, con el Asistente Cerebro en WhatsApp y Memory como memoria institucional, incluidos en todo Cerebro.",
+          ejemplo: "La administradora ve la cobranza hacerse sola: cada familia paga en un minuto, el pago se concilia y factura solo, y el staff opera todo desde su WhatsApp con una nota de voz.",
+          incluye: ["ClassGuru — académico: asistencia, calificaciones, boletas, planeación y tareas con IA", "Finanzas — cobranza automática, pago en 1 minuto, CFDI y conciliación, egresos, nómina, caja y becas", "Asistente Cerebro — incluido en todo: opera la plataforma desde WhatsApp", "Memory — expedientes y documentos con dictado por voz", "Panel, control escolar, cobranza e informes a padres"]
         },
         {
-          nombre: "IAvanza", enfoque: "Campus — herramientas ampliadas",
-          queHace: "Todo lo de Esencial, más herramientas de crecimiento para dar seguimiento a las familias interesadas que visitaron el colegio y todavía no se inscriben.",
-          ejemplo: "Con Grow retomas el contacto con quienes visitaron el colegio pero todavía no se inscriben. Si piden un descuento fuera de las reglas, el agente solicita autorización.",
-          incluye: ["Todo lo de Esencial", "Crecimiento (Grow): seguimiento automático a familias que visitaron", "Regla de descuentos: hasta 10% se autoriza solo; más de 10% lo autoriza Dirección"]
+          nombre: "IAvanza", enfoque: "Campus — crecer y retener",
+          queHace: "Todo lo de Esencial, más Grow para que ninguna familia interesada se quede sin respuesta, Engage para retener a las que ya están, Accesos en la puerta y el proceso completo de Admisiones.",
+          ejemplo: "Grow contesta en segundos por WhatsApp, agenda la visita y da seguimiento solo; Engage avisa qué familia está en riesgo de irse y por qué, antes de que decida irse.",
+          incluye: ["Todo lo de Esencial", "Grow — admisiones con IA: omnicanal, embudo, seguimiento, campañas, formularios y chatbot 24/7", "Engage — retención: expediente vivo por familia y semáforo sano / observación / riesgo", "Accesos — salidas, puertas, credenciales e historial", "Admisiones — proceso, entrevistas y expedientes de familias, de la solicitud a la matrícula"]
         },
         {
-          nombre: "Integral", enfoque: "Comunidad — conexión total",
-          queHace: "Todo lo de IAvanza más gestión de personal, bienestar escolar y una versión básica de Prisma, el tutor con IA.",
-          ejemplo: "Además de administrar el colegio, el equipo puede dar seguimiento al bienestar escolar de cada alumno y ofrecer apoyo al aprendizaje con Prisma.",
-          incluye: ["Todo lo de IAvanza", "Gestión de personal", "Bienestar escolar con semáforo por alumno", "Prisma básico: tutor con IA para los alumnos"]
+          nombre: "Integral", enfoque: "Comunidad — cada alumno y cada persona, vistos",
+          queHace: "Todo lo de IAvanza, más Pulse para el personal, Operación y Horarios sin cruces, Vida escolar con Sense y extraescolares, y Atlas/Prisma: un tutor por alumno con el temario y los libros del colegio.",
+          ejemplo: "Prisma le da a cada alumno el tutor que el maestro no puede ser para 28 a la vez, y Pulse muestra el pulso de todo el personal con evidencia, no con opiniones.",
+          incluye: ["Todo lo de IAvanza", "Pulse — contratación, expediente, semáforo del personal, evaluaciones, perfiles de puesto y capacitación", "Operación — biblioteca, inventario y espacios", "Horarios — generados con IA, sin cruces de docente, grupo o espacio", "Vida escolar — Sense (bienestar socioemocional) y extraescolares", "Atlas/Prisma — tutor por alumno con temario, libros y programas"]
         },
         {
-          nombre: "Piloto IA", enfoque: "Mente · Sinapsis — IA en control",
-          queHace: "Todo lo de Integral, más Prisma completo, Oráculo para consultar los datos del colegio, Equipo IA para delegar tareas a agentes y Apps a medida.",
-          ejemplo: "Dirección pregunta por qué bajó la reinscripción en secundaria, o encarga a un agente gestionar una suplencia dentro de sus permisos.",
-          incluye: ["Todo lo de Integral", "Prisma completo", "Oráculo: preguntas en lenguaje natural sobre los datos del colegio", "Equipo IA: agentes que ejecutan tareas delegadas", "Apps a medida: herramientas propias del colegio"]
+          nombre: "Piloto IA", enfoque: "Mente · Sinapsis — Cerebro trabaja por ti",
+          queHace: "Todo lo de Integral, más Oráculo, el consejo de IA del director que responde en lenguaje natural; el Equipo IA con trabajadores como Nico, Gala, Justo, Clara, Vera y Memo; Studio para el marketing del colegio y Apps a medida descritas con palabras.",
+          ejemplo: "El director pregunta «¿por qué se van en secundaria?» y Oráculo responde con los datos del colegio; Nico resuelve una suplencia antes de las 7:15 sin una sola llamada.",
+          incluye: ["Todo lo de Integral", "Oráculo — consejo del director que responde en lenguaje natural", "Equipo IA / Cerebro Team — Nico (suplencias), Gala (eventos), Justo (trámites), Clara (compras), Vera (reclutamiento), Memo (asistente de dirección)", "Studio — marketing con la identidad del colegio, campañas conectadas a admisiones", "Apps a medida — apps descritas con palabras, conectadas a los datos del colegio"]
         }
       ];
 
-      /* ---------- Módulos ---------- */
+      /* ---------- Guía de módulos: los 17 de la guía de venta Cerebro ----------
+         paquete: 0 Esencial · 1 IAvanza · 2 Integral · 3 Piloto IA */
+      const GUIA = [
+        { nombre: "ClassGuru", area: "Académico", paquete: 0,
+          incluye: ["Asistencia y libreta digital desde el salón", "Calificaciones y promedios automáticos", "Boletas con el formato y los cálculos de tu colegio", "Planeaciones generadas con IA, alineadas a tu modelo", "Tareas creadas con una frase y calificadas con ayuda de IA", "App de familias y seguimiento estudiantil"],
+          puede: ["Pasar lista y calificar en segundos, sin capturar dos veces", "Detectar al alumno que va mal 8 semanas antes de la boleta", "Coordinación ve todo y habla con las familias con evidencia"],
+          dolor: "Captura doble y alertas tardías: te enteras de que un alumno va mal cuando ya está en la boleta.",
+          beneficio: "Cada alumno que va mal se detecta 8 semanas antes, con tiempo de ayudarlo.",
+          frase: "“Te enteras de que un alumno va mal cuando ya está en la boleta. Con ClassGuru lo sabes 8 semanas antes, con tiempo de ayudarlo.”" },
+        { nombre: "Finanzas", area: "Cobranza e inteligencia financiera", paquete: 0,
+          incluye: ["Cobranza automática con tus reglas (recargos, cortes, avisos)", "Pago en línea en 1 minuto; lo ves aplicado en el segundo", "Facturación CFDI y conciliación bancaria: cada depósito, con su familia", "Egresos, nómina, caja chica y compras con comprobante", "Becas, convenios y descuentos por reglas, sin hojas de cálculo", "Inteligencia financiera: margen por nivel, costo real de becas y pronóstico de caja"],
+          puede: ["Cobrar sin perseguir a nadie por WhatsApp", "Saber margen por nivel, costo real de las becas y pronóstico de caja a 8 semanas", "Simular escenarios — subir colegiatura, juntar grupos, abrir reinscripción — sin tocar los números reales"],
+          dolor: "Cobrar a mano sale caro, aunque no aparezca en ningún recibo.",
+          beneficio: "La cobranza corre sola y por fin sabes si tu colegio es rentable, y por qué.",
+          frase: "“La familia paga en un minuto y tú lo ves en ese segundo. Y por fin sabes si tu colegio es rentable, y por qué.”" },
+        { nombre: "Asistente Cerebro", area: "Staff · WhatsApp · Cerebro AI", paquete: 0,
+          incluye: ["Asistente de IA dentro del WhatsApp del staff (Cerebro AI)", "Opera Cerebro con una nota de voz", "Responde y también ejecuta: agenda, registra, avisa", "Incluido en todo Cerebro, en cualquier paquete"],
+          puede: ["Todo el staff usa Cerebro desde su celular, sin abrir otro sistema", "Lo que tomaba ocho toques se resuelve en cuatro segundos hablando"],
+          dolor: "El personal no adopta sistemas nuevos.",
+          beneficio: "Cerebro deja de ser un sistema que hay que abrir: el equipo lo opera desde su WhatsApp.",
+          frase: "“Cerebro deja de ser un sistema que hay que abrir: tu equipo lo opera desde su WhatsApp, con una nota de voz.”" },
+        { nombre: "Memory", area: "Expedientes y memoria institucional", paquete: 0,
+          incluye: ["Dicta una nota de voz y el documento queda hecho, en el formato de tu colegio", "Expediente completo de cada alumno y cada profesor, con su historia", "Minutas, reportes de enfermería y formatos del colegio", "Entra lo que tengas, como lo tengas: foto, PDF, correo, papel", "Consulta en lenguaje natural sobre miles de documentos, con la fuente de cada dato", "Incluido en todo Cerebro"],
+          puede: ["Que nada de lo que pasa en el colegio se vuelva a perder", "Preguntarle a la memoria del colegio como a quien lleva años ahí, y que responda con documentos"],
+          dolor: "Acuerdos e incidencias que nadie encuentra cuando importan: el colegio vive en libretas, correos y la memoria de alguien.",
+          beneficio: "Una nota de voz y queda escrito, guardado y consultable para siempre.",
+          frase: "“Hoy el colegio vive en libretas, correos y la memoria de alguien. Con Memory, una nota de voz y queda escrito, guardado y consultable.”" },
+        { nombre: "Grow", area: "Admisiones con IA", paquete: 1,
+          incluye: ["Conversaciones omnicanal: WhatsApp, Instagram, Facebook, web y app en una sola bandeja", "Embudo de ventas con la etapa de cada familia", "Seguimientos automáticos que trabajan solos", "Campañas y WhatsApp masivo personalizado por familia", "Formularios por canal (web, QR, campañas) que llegan directo al embudo con su origen", "Chatbot de WhatsApp 24/7 con la información real del colegio", "Inteligencia de conversaciones: lee cada chat y lo convierte en datos"],
+          puede: ["Que ninguna familia interesada se quede sin respuesta, a ninguna hora", "Saber por qué una familia avanza o se enfría, no solo cuántas van", "Dirección ve qué canal y qué campaña sí convierte"],
+          dolor: "Familias que escriben por todos lados y se van sin que nadie lo note.",
+          beneficio: "Un equipo de admisiones que nunca duerme y aprende de cada familia.",
+          frase: "“No es un CRM más: es un equipo de admisiones que nunca duerme y aprende de cada familia. Un CRM te dice cuántos; Cerebro te dice por qué y qué hacer.”" },
+        { nombre: "Engage", area: "Retención de familias", paquete: 1,
+          incluye: ["Expediente vivo de cada familia, que se escribe solo escuchando las conversaciones", "Semáforo por familia: sano, observación y riesgo de salida", "Señales de riesgo: pagos, ánimo y participación", "Comunicados que sí se leen y app de familias que los papás abren todos los días", "Instrumentos de satisfacción y clima con familias"],
+          puede: ["Conocer a cada familia antes de que decida irse", "Saber quién está contento, quién no, y por qué", "Actuar sobre la familia en riesgo esta semana, no el ciclo que entra"],
+          dolor: "Deserción silenciosa: las familias no avisan que se van, dejan señales; y la colegiatura es más del 80% del ingreso.",
+          beneficio: "Retener a una familia cuesta mucho menos que conseguir una nueva, y Engage avisa a tiempo.",
+          frase: "“Las familias no avisan que se van: dejan señales. Retener a una familia cuesta mucho menos que conseguir una nueva.”" },
+        { nombre: "Accesos", area: "Operación · Puerta", paquete: 1,
+          incluye: ["Entradas y salidas con QR y credencial", "La familia avisa que llegó e invita a quien recoge; el salón sabe a quién bajar", "Verificación en puerta antes de entregar al alumno", "Credenciales de alumnos, personal y pases permanentes", "Historial completo de entradas y salidas", "Asistencia del personal conectada con Pulse"],
+          puede: ["Salidas sin filas ni gritos, con registro de quién recogió a quién", "La familia sabe en el momento que su hijo salió o llegó tarde"],
+          dolor: "Caos y riesgo en la puerta a la hora de salida.",
+          beneficio: "Entradas y salidas ordenadas, con evidencia de quién se llevó a cada niño.",
+          frase: "“Entradas y salidas sin filas ni gritos — y con evidencia de quién se llevó a cada niño.”" },
+        { nombre: "Admisiones", area: "Proceso de ingreso", paquete: 1,
+          incluye: ["Tablero de la solicitud a la matrícula: documentos, examen, entrevista, contrato y pago", "Cerebro revisa documentos, pide lo que falta y califica el examen en línea", "Resumen de entrevista generado con IA y expedientes de familias", "Contrato con firma electrónica y pago de inscripción en línea", "Cupo por grado en tiempo real"],
+          puede: ["Matricular sin papeles sueltos ni expedientes incompletos", "Al matricular, el alumno aparece solo en ClassGuru, la familia en Engage y su cuenta en Finanzas"],
+          dolor: "Expedientes incompletos y dobles capturas entre áreas.",
+          beneficio: "De la solicitud a la matrícula sin un solo papel suelto y sin capturar al alumno tres veces.",
+          frase: "“De la solicitud a la matrícula sin un solo papel suelto — y sin capturar al alumno tres veces.”" },
+        { nombre: "Operación", area: "Biblioteca, espacios e inventario", paquete: 2,
+          incluye: ["Biblioteca: préstamos en segundos, recordatorios y multas automáticas al estado de cuenta", "Espacios: liga pública de reserva; Cerebro resuelve choques y propone alternativas", "Inventario: QR por equipo, reporte de fallas con foto, mantenimiento y reorden automática de existencias"],
+          puede: ["Cada libro, con quién lo tiene y cuándo regresa", "Pedir un auditorio sin empalmes ni recados", "Saber qué se está acabando antes de que se acabe"],
+          dolor: "Operación diaria resuelta con libretas, recados y memoria.",
+          beneficio: "Todo lo demás que pasa en un colegio, también con un cerebro: mismos datos, misma app, la misma IA.",
+          frase: "“Todo lo demás que pasa en un colegio, también con un cerebro: mismos datos, misma app, la misma IA.”" },
+        { nombre: "Horarios", area: "Operación · IA", paquete: 2,
+          incluye: ["Generación del horario del ciclo con tus reglas obligatorias y preferencias", "Sin cruces de docente, grupo o espacio, garantizado", "Usa lo que Cerebro ya sabe: rendimiento, cupos reales y espacios", "Versiones y escenarios comparables antes de publicar"],
+          puede: ["Armar el horario en días, no en semanas de Excel", "Colocar a cada alumno y maestro donde mejor rinde, con evidencia"],
+          dolor: "El horario del ciclo consume semanas y siempre deja cruces.",
+          beneficio: "Defines las reglas y Cerebro entrega alternativas sin un solo cruce.",
+          frase: "“Defines las reglas y Cerebro te entrega alternativas sin un solo cruce — y te dice por qué conviene mover a cada alumno.”" },
+        { nombre: "Pulse", area: "Personal y RR. HH.", paquete: 2,
+          incluye: ["Contratación completa desde el primer día y expediente de cada persona", "Semáforo del personal con una página por persona que se escribe sola", "Evaluaciones a tu manera: observaciones, encuestas y la voz de los alumnos", "Perfiles de puesto por escrito, por rol y por sección", "Capacitación según lo que el puesto pide, con avance comprobable", "Se alimenta de ClassGuru, Accesos y Memory: nada se captura dos veces"],
+          puede: ["Conocer a tu equipo por lo que hace, no por lo que se dice", "El pulso de todo el personal, de la forma más objetiva posible"],
+          dolor: "Evaluaciones subjetivas y expedientes de personal vacíos.",
+          beneficio: "Lo que el colegio sabe de su gente depende de la evidencia, no de a quién le preguntes.",
+          frase: "“Hoy, lo que el colegio sabe de su gente depende de a quién le preguntes. Con Pulse, depende de la evidencia.”" },
+        { nombre: "Vida escolar", area: "Sense · Bienestar y extraescolares", paquete: 2,
+          incluye: ["Sense: instrumentos de clima, convivencia, check-in de ánimo y sociograma, listos o creados con IA", "Resultados con puntos clave detectados por Cerebro y casos que se atienden a tiempo con psicología", "Extraescolares: asesor por WhatsApp que ayuda a cada familia a elegir taller", "Inscripción y pago de talleres dentro de la app; calendario, resultados, fotos y avisos por equipo", "Ocupación por taller e inteligencia de qué abrir"],
+          puede: ["Saber cómo están los alumnos por dentro antes de que se note afuera", "Detectar el patrón: dónde, cuándo y desde cuándo pasa un problema de convivencia", "Talleres que se eligen, se cobran y se llenan solos"],
+          dolor: "Problemas de convivencia que explotan sin aviso, y talleres medio vacíos con cobros sueltos.",
+          beneficio: "Bienestar medido a tiempo y extraescolares que se llenan con datos, no con corazonadas.",
+          frase: "“La seguridad bajó 11 puntos y Cerebro te dice en qué patio, a qué hora y desde cuándo. Eso no lo da ninguna encuesta en papel.”" },
+        { nombre: "Atlas / Prisma", area: "Aprendizaje · Tutor IA", paquete: 2,
+          incluye: ["Prisma: tutor personal para cada alumno, entrenado con tu temario, tus libros y tus programas", "Atlas: lecciones vivas, juegos y actividades interactivas", "Compañero que explica con preguntas: nunca da la respuesta hecha", "Cuaderno inteligente y práctica espaciada: repasa justo antes de olvidar", "Panel del maestro: quién se atora, en qué, y qué hacer en la siguiente clase"],
+          puede: ["Darle a cada alumno el tutor que el maestro no puede ser para 28 a la vez", "El maestro recupera horas y sabe exactamente qué repasar, con quién y cómo"],
+          dolor: "Un profesor contra muchos; el rezago se descubre en el examen.",
+          beneficio: "Un tutor para cada alumno, y el maestro con superpoderes.",
+          frase: "“Cincuenta minutos entre 28 alumnos son menos de dos minutos por niño. Prisma le da un tutor a cada uno — y al maestro, superpoderes.”" },
+        { nombre: "Oráculo", area: "Dirección · Consejo IA", paquete: 3,
+          incluye: ["Consejo de seis expertos de IA (finanzas, admisiones, familias, personas…) leyendo todo el colegio, 24/7", "Responde en lenguaje natural sobre los datos reales del colegio", "Tarjetas y seguimiento que se actualizan solos", "Escenarios con tus datos: colegiaturas, becas, apertura de grupos, contratación"],
+          puede: ["Dejar de decidir a solas: planteas el tema, el consejo investiga, discute y te arma la respuesta", "Responder con datos: ¿por qué se van en secundaria? ¿aguanta la caja hasta marzo?"],
+          dolor: "Dirección decide con reportes viejos e incompletos, y decide a solas.",
+          beneficio: "Un consejo de expertos que leyó todo tu colegio y trabaja 24/7.",
+          frase: "“Dirigir un colegio es decidir a solas. Oráculo es un consejo de expertos que leyó todo tu colegio y trabaja 24/7.”" },
+        { nombre: "Equipo IA · Cerebro Team", area: "Trabajadores IA", paquete: 3,
+          incluye: ["Trabajadores IA con puesto, momento de entrada, tono y personalidad definidos por ti", "Nico — suplencias", "Gala — eventos y graduación", "Justo — trámites", "Clara — compras", "Vera — reclutamiento", "Memo — asistente de dirección", "Permisos por nivel y bitácora ineditable de todo lo que hizo, con evidencia"],
+          puede: ["Cubrir el trabajo que no es de ningún módulo y hoy se come a tu gente", "Una suplencia resuelta antes de las 7:15, sin que coordinación amanezca con el teléfono en la mano"],
+          dolor: "Suplencias, trámites y compras resueltos a mano, a contrarreloj.",
+          beneficio: "Contratas al trabajador Cerebro, con su puesto y tus permisos: no falta, no se cansa y no pide puente.",
+          frase: "“Hay trabajo que no es de ningún módulo y se come a tu gente. Contratas al trabajador Cerebro, con su puesto y tus permisos — y no falta, no se cansa y no pide puente.”" },
+        { nombre: "Studio", area: "Marketing del colegio", paquete: 3,
+          incluye: ["Studio aprende la identidad del colegio (colores, tipografía, tono, fotos) y produce campañas completas", "Piezas en todos los formatos: publicación, historia, video corto, mensaje y página", "Página de campaña con agente que atiende 24/7, agenda la visita y la registra en Grow", "Campañas conectadas a admisiones"],
+          puede: ["Marketing constante con tu estilo, sin agencia", "Captar familias también a las 9:47 p. m., cuando tu oficina ya cerró"],
+          dolor: "Marketing a ratos: la última publicación fue hace 23 días.",
+          beneficio: "Tu campaña completa con tu identidad, y su página atendiendo familias todo el día.",
+          frase: "“Tu última publicación fue hace 23 días. Studio produce tu campaña completa con tu identidad — y su página atiende a las 9:47 p. m., cuando tu oficina ya cerró.”" },
+        { nombre: "Apps a medida", area: "Cerebro Apps · Apps propias", paquete: 3,
+          incluye: ["Describes la app que te falta con palabras y se arma conectada a tus datos reales", "Ejemplos: salidas, permisos, pagos, transporte, comedor", "Sin programar y sin contratar otro software", "Trabaja con los mismos datos y permisos de todo Cerebro"],
+          puede: ["Que tu colegio nunca más necesite otro software: lo que falta, lo construyes describiéndolo", "Resolver la necesidad rara y específica de tu colegio en minutos"],
+          dolor: "Un software distinto para cada necesidad, y ninguno habla con los demás.",
+          beneficio: "La app exacta de tu colegio, descrita con palabras y conectada a sus datos.",
+          frase: "“Lo que le falta a tu colegio no lo buscas en otro software: lo describes con palabras y Cerebro lo construye conectado a tus datos.”" }
+      ];
+
+      /* ---------- Módulos de la app (alineados a los 17 de la guía) ---------- */
       const MODULOS = [
         { id: "panel",      nombre: "Panel de control",  paquete: 0, roles: ["direccion", "docente", "finanzas", "padre"], grupo: "Esencial · Aula" },
         { id: "paquetes",   nombre: "Paquetes",          paquete: 0, roles: ["direccion", "docente", "finanzas", "padre"], grupo: "Esencial · Aula" },
+        { id: "guia",       nombre: "Guía de módulos",   paquete: 0, roles: ["direccion", "docente", "finanzas", "padre"], grupo: "Esencial · Aula" },
         { id: "control",    nombre: "Control escolar",   paquete: 0, roles: ["direccion", "docente", "finanzas"], grupo: "Esencial · Aula" },
-        { id: "academico",  nombre: "Avance académico",  paquete: 0, roles: ["direccion", "docente", "padre"], grupo: "Esencial · Aula" },
+        { id: "academico",  nombre: "ClassGuru — Académico", paquete: 0, roles: ["direccion", "docente", "padre"], grupo: "Esencial · Aula" },
         { id: "finanzas",   nombre: "Finanzas",          paquete: 0, roles: ["direccion", "finanzas"], grupo: "Esencial · Aula" },
         { id: "cobranza",   nombre: "Cobranza",          paquete: 0, roles: ["direccion", "finanzas"], grupo: "Esencial · Aula" },
-        { id: "admisiones", nombre: "Admisiones",        paquete: 0, roles: ["direccion", "finanzas"], grupo: "Esencial · Aula" },
+        { id: "asistente",  nombre: "Asistente Cerebro", paquete: 0, roles: ["direccion", "docente", "finanzas"], grupo: "Esencial · Aula" },
+        { id: "memory",     nombre: "Memory — Expedientes", paquete: 0, roles: ["direccion", "docente", "finanzas"], grupo: "Esencial · Aula" },
         { id: "informes",   nombre: "Informes a padres", paquete: 0, roles: ["direccion", "docente", "finanzas", "padre"], grupo: "Esencial · Aula" },
-        { id: "crecimiento", nombre: "Crecimiento (Grow)", paquete: 1, roles: ["direccion", "finanzas"], grupo: "IAvanza · Campus" },
-        { id: "personal",   nombre: "Personal",          paquete: 2, roles: ["direccion"], grupo: "Integral · Comunidad" },
-        { id: "bienestar",  nombre: "Bienestar escolar", paquete: 2, roles: ["direccion", "docente"], grupo: "Integral · Comunidad" },
-        { id: "prisma",     nombre: "Prisma — Tutor IA", paquete: 2, roles: ["direccion", "docente", "padre"], grupo: "Integral · Comunidad" },
+        { id: "crecimiento", nombre: "Grow — Admisiones IA", paquete: 1, roles: ["direccion", "finanzas"], grupo: "IAvanza · Campus" },
+        { id: "engage",     nombre: "Engage — Retención", paquete: 1, roles: ["direccion", "docente", "finanzas"], grupo: "IAvanza · Campus" },
+        { id: "accesos",    nombre: "Accesos",           paquete: 1, roles: ["direccion", "docente", "finanzas"], grupo: "IAvanza · Campus" },
+        { id: "admisiones", nombre: "Admisiones",        paquete: 1, roles: ["direccion", "finanzas"], grupo: "IAvanza · Campus" },
+        { id: "operacion",  nombre: "Operación",         paquete: 2, roles: ["direccion", "docente", "finanzas"], grupo: "Integral · Comunidad" },
+        { id: "horarios",   nombre: "Horarios",          paquete: 2, roles: ["direccion", "docente"], grupo: "Integral · Comunidad" },
+        { id: "personal",   nombre: "Pulse — Personal",  paquete: 2, roles: ["direccion"], grupo: "Integral · Comunidad" },
+        { id: "bienestar",  nombre: "Vida escolar — Sense", paquete: 2, roles: ["direccion", "docente"], grupo: "Integral · Comunidad" },
+        { id: "prisma",     nombre: "Atlas / Prisma — Tutor IA", paquete: 2, roles: ["direccion", "docente", "padre"], grupo: "Integral · Comunidad" },
         { id: "oraculo",    nombre: "Oráculo",           paquete: 3, roles: ["direccion", "docente", "finanzas"], grupo: "Piloto IA · Mente" },
-        { id: "equipo",     nombre: "Equipo IA",         paquete: 3, roles: ["direccion"], grupo: "Piloto IA · Mente" },
+        { id: "equipo",     nombre: "Equipo IA — Cerebro Team", paquete: 3, roles: ["direccion"], grupo: "Piloto IA · Mente" },
+        { id: "studio",     nombre: "Studio — Marketing", paquete: 3, roles: ["direccion", "finanzas"], grupo: "Piloto IA · Mente" },
         { id: "apps",       nombre: "Apps a medida",     paquete: 3, roles: ["direccion"], grupo: "Piloto IA · Mente" }
       ];
 
@@ -497,6 +625,50 @@
       ];
       let mensajesPrisma = [];
       let mensajesOraculo = [];
+      /* Estado de los módulos nuevos (solo en memoria, durante la sesión) */
+      let mensajesAsistente = [];
+      let accionesAsistente = [];
+      let documentosMemory = [
+        { tipo: "Minuta", titulo: "Minuta — Consejo técnico, 28 de noviembre", detalle: "Acuerdo: reforzar fracciones en 3° de Primaria y citar a las familias en semáforo rojo de bienestar.", autor: "Dirección" },
+        { tipo: "Enfermería", titulo: "Reporte de enfermería — 2 de diciembre", detalle: "Dos alumnos atendidos por dolor de cabeza; se avisó a sus familias por la app.", autor: "Enfermería" },
+        { tipo: "Expediente", titulo: "Expediente — Familia Torres", detalle: "Historia completa: inscripción 2024, pagos al corriente, reuniones de seguimiento del segundo trimestre.", autor: "Memory" },
+        { tipo: "Formato", titulo: "Formato de salida anticipada", detalle: "Formato del colegio listo para dictar por voz y firmar en puerta.", autor: "Administración" }
+      ];
+      let historialAccesos = [
+        { alumno: "Sofía Torres García", tipo: "Entrada", hora: "07:42", detalle: "Credencial QR" },
+        { alumno: "Mateo López Reyes", tipo: "Entrada", hora: "07:51", detalle: "Credencial QR" },
+        { alumno: "Valentina García Cruz", tipo: "Salida", hora: "13:58", detalle: "Recogió: mamá (verificada en puerta)" }
+      ];
+      let prestamosBiblio = [
+        { libro: "El principito", alumno: "Camila Ríos Flores", vence: "9 de diciembre", estado: "Prestado" },
+        { libro: "Matemáticas divertidas 3", alumno: "Emiliano Vargas Ríos", vence: "6 de diciembre", estado: "Prestado" },
+        { libro: "Atlas de México", alumno: "Regina Mendoza Herrera", vence: "—", estado: "Disponible" }
+      ];
+      let inventarioDemo = [
+        { equipo: "Proyector Aula 4", estado: "Funcionando", nota: "QR registrado" },
+        { equipo: "Tabletas de cómputo (12)", estado: "Funcionando", nota: "Reorden no necesario" },
+        { equipo: "Balones de educación física", estado: "Por reponer", nota: "Reorden automática sugerida: 6 piezas" }
+      ];
+      let reservasEspacios = [
+        { espacio: "Auditorio", uso: "Festival de invierno", cuando: "Viernes 12, 10:00", estado: "Reservado" },
+        { espacio: "Cancha", uso: "Torneo interno de Secundaria", cuando: "Miércoles 10, 12:00", estado: "Reservado" }
+      ];
+      let campanasStudio = [
+        { tema: "Inscripciones abiertas 2027", formato: "Publicación + historia", texto: "En el Colegio Educ-IA Demo cada alumno tiene un tutor personal con IA y cada familia, información en tiempo real. Inscripciones abiertas: agenda tu visita." }
+      ];
+      const EXTRAESCOLARES = [
+        { taller: "Robótica", inscritos: 18, espera: 14, nota: "Un segundo grupo dejaría ingresos extra cada mes." },
+        { taller: "Fútbol", inscritos: 22, espera: 3, nota: "Grupo casi lleno." },
+        { taller: "Arte y pintura", inscritos: 11, espera: 0, nota: "Promover con el asesor por WhatsApp." },
+        { taller: "Música", inscritos: 9, espera: 2, nota: "Horario compatible con Robótica." }
+      ];
+      /* Horario base sin cruces: [hora, 1PA, 2PA, 3PA, 1SA, 2SA, 3SA] con docente implícito por grupo */
+      const HORARIO = [
+        ["08:00", "Español", "Matemáticas", "Ciencias", "Matemáticas", "Español", "Ciencias"],
+        ["09:00", "Matemáticas", "Español", "Matemáticas", "Español", "Ciencias", "Matemáticas"],
+        ["10:30", "Ciencias", "Inglés", "Español", "Inglés", "Matemáticas", "Español"],
+        ["11:30", "Inglés", "Ciencias", "Inglés", "Ciencias", "Inglés", "Inglés"]
+      ];
     </script>
     <script>
       "use strict";
@@ -957,13 +1129,17 @@
       RENDER.bienestar = function () {
         const conteo = { verde: 0, amarillo: 0, rojo: 0 };
         ALUMNOS.forEach(function (a) { conteo[a.bienestar]++; });
-        let html = encabezado("Bienestar escolar", "Semáforo por alumno a partir de su promedio y su asistencia. Verde: va bien. Amarillo: atención. Rojo: apoyo urgente y aviso a la familia.");
+        let html = encabezado("Vida escolar — Sense y extraescolares", "Sense mide el bienestar socioemocional con instrumentos de clima, convivencia y ánimo, y el semáforo por alumno se apoya en su promedio y su asistencia. Verde: va bien. Amarillo: atención. Rojo: apoyo urgente y aviso a la familia. Abajo, los extraescolares del colegio.");
         html += '<div class="kpis">' +
           '<div class="kpi"><small>🟢 Bien</small><div class="valor">' + conteo.verde + '</div><div class="detalle">Alumnos sin alertas</div></div>' +
           '<div class="kpi"><small>🟡 Atención</small><div class="valor">' + conteo.amarillo + '</div><div class="detalle">Seguimiento del tutor</div></div>' +
           '<div class="kpi"><small>🔴 Apoyo urgente</small><div class="valor">' + conteo.rojo + '</div><div class="detalle">Reunión con la familia</div></div></div>';
         html += '<div class="filtros"><div class="campo"><label for="b-filtro">Ver</label><select id="b-filtro"><option value="">Todos los alumnos</option><option value="rojo">Solo apoyo urgente</option><option value="amarillo">Solo atención</option><option value="verde">Solo bien</option></select></div></div>';
         html += '<section class="tarjeta"><div class="tabla-wrap"><table><thead><tr><th>Alumno</th><th>Grupo</th><th class="num">Promedio</th><th class="num">Asistencia</th><th>Semáforo</th><th>Acción sugerida</th></tr></thead><tbody id="tabla-bienestar"></tbody></table></div></section>';
+        html += '<section class="tarjeta"><h2>Extraescolares</h2><p class="sub">El asesor por WhatsApp ayuda a cada familia a elegir taller según gustos, amigos y horarios; la inscripción y el pago van dentro de la app.</p>' +
+          EXTRAESCOLARES.map(function (t) {
+            return '<div class="alerta" style="margin-bottom:.55rem"><div style="flex:1"><strong>' + esc(t.taller) + "</strong> — " + t.inscritos + " inscritos" + (t.espera ? ", " + t.espera + " en espera" : "") + '<br /><span style="color:var(--muted)">' + esc(t.nota) + "</span></div>" + (t.espera >= 10 ? '<span class="tag verde">Abrir segundo grupo</span>' : '<span class="tag gris">En curso</span>') + "</div>";
+          }).join("") + "</section>";
         contenido.innerHTML = html;
         function pintar() {
           const f = $("b-filtro").value;
@@ -1000,9 +1176,9 @@
       }
       RENDER.prisma = function () {
         const completo = paqueteActivo >= 3;
-        let html = encabezado("Prisma — Tutor con IA", completo
-          ? "Prisma completo (Piloto IA): conoce a cada alumno, explica a su ritmo, detecta dónde se atora y arma planes de estudio."
-          : "Prisma básico (Integral): el tutor con IA que explica paso a paso. Con Piloto IA se desbloquea Prisma completo, con planes de estudio por alumno.");
+        let html = encabezado("Atlas / Prisma — Tutor IA por alumno", completo
+          ? "Prisma con Atlas completo: tutor personal entrenado con el temario, los libros y los programas del colegio; explica con preguntas, nunca da la respuesta hecha, y arma planes de estudio por alumno."
+          : "Prisma (Integral): tutor personal para cada alumno, entrenado con el temario y los libros del colegio. Explica con preguntas — nunca da la respuesta hecha — y le dice al maestro quién se atora, en qué, y qué hacer en la siguiente clase.");
         html += '<section class="tarjeta"><div class="chips">' +
           ["¿Cómo sumo fracciones?", "Explícame las ecuaciones", "¿Qué es la fotosíntesis?", "Verbos en inglés", "La Independencia de México"].map(function (c) {
             return '<button class="chip" data-pregunta="' + esc(c) + '">' + esc(c) + "</button>";
@@ -1109,10 +1285,11 @@
       /* ---------- Equipo IA — Piloto IA ---------- */
       const AGENTES = [
         { nombre: "Nico", tarea: "Suplencias", desc: "Busca docente disponible, reacomoda horarios y avisa a los grupos afectados." },
-        { nombre: "Gala", tarea: "Eventos y graduación", desc: "Arma el programa, la lista de invitados y los pendientes del evento." },
-        { nombre: "Vera", tarea: "Vacantes", desc: "Publica la vacante, filtra currículums y agenda entrevistas con Dirección." },
-        { nombre: "Memo", tarea: "Consejo para Dirección", desc: "Resume la semana del colegio y señala lo que requiere decisión." },
-        { nombre: "Clara", tarea: "Cobranza amable", desc: "Envía recordatorios de pago con tono cordial y registra las respuestas." }
+        { nombre: "Gala", tarea: "Eventos", desc: "Arma el programa, la lista de invitados y los pendientes del evento o la graduación." },
+        { nombre: "Justo", tarea: "Trámites", desc: "Prepara constancias, oficios y trámites con los datos del colegio, listos para firma." },
+        { nombre: "Clara", tarea: "Compras", desc: "Cotiza, compara proveedores y deja la orden lista para autorización." },
+        { nombre: "Vera", tarea: "Reclutamiento", desc: "Publica la vacante, filtra currículums y agenda entrevistas con Dirección." },
+        { nombre: "Memo", tarea: "Asistente de dirección", desc: "Resume la semana del colegio, prepara la minuta y señala lo que requiere decisión." }
       ];
       RENDER.equipo = function () {
         let html = encabezado("Equipo IA", "Delega tareas a los agentes de Educ-IA. Cada agente trabaja dentro de sus permisos y reporta aquí el resultado.");
@@ -1148,9 +1325,10 @@
             nueva.estado = "Completada";
             nueva.resultado = agente === "Nico" ? "Suplencia cubierta: se reacomodó el horario, se avisó a los grupos por la app y quedó registrado en Control escolar."
               : agente === "Gala" ? "Evento organizado: programa armado, invitados confirmados y lista de pendientes enviada a Dirección."
+              : agente === "Justo" ? "Trámite preparado con los datos del colegio y dejado listo para firma de Dirección."
+              : agente === "Clara" ? "Compras cotizadas: tres proveedores comparados y la orden recomendada quedó lista para autorización."
               : agente === "Vera" ? "Vacante publicada y primeros perfiles filtrados; entrevistas propuestas para esta semana."
-              : agente === "Memo" ? "Resumen listo: lo urgente es la cobranza vencida y los alumnos en rojo de bienestar; el detalle quedó en el Panel."
-              : "Recordatorios enviados con tono amable; las respuestas de las familias quedaron registradas en Cobranza.";
+              : "Resumen listo: lo urgente es la cobranza vencida y los alumnos en rojo de bienestar; el detalle quedó en el Panel y en Memory.";
             if (moduloActual === "equipo") pintar();
           }, 1600);
         });
@@ -1180,6 +1358,306 @@
           $("app-nombre").value = ""; $("app-desc").value = "";
           pintar();
         });
+      };
+
+      /* ---------- Guía de módulos — los 17 de la guía de venta Cerebro ---------- */
+      let guiaFiltroPaquete = "todos";
+      let guiaBusqueda = "";
+      RENDER.guia = function () {
+        let html = encabezado("Guía de módulos", "Los 17 módulos de la guía de venta de Cerebro: qué incluye cada uno, qué puede hacer el colegio, su dolor, su beneficio y su frase de venta. El paquete activo de tu colegio desbloquea los suyos; los demás se ven con candado.");
+        html += '<div class="filtros"><div class="campo"><label for="guia-q">Buscar módulo o dolor</label><input id="guia-q" type="search" placeholder="Ej. cobranza, suplencias, boletas, tutor…" value="' + esc(guiaBusqueda) + '" /></div>' +
+          '<div class="campo"><label for="guia-pkg">Filtrar por paquete</label><select id="guia-pkg">' +
+          ["todos", "0", "1", "2", "3"].map(function (v) {
+            const etiqueta = v === "todos" ? "Todos los paquetes" : PAQUETES[parseInt(v, 10)].nombre + " (" + PAQUETES[parseInt(v, 10)].enfoque.split(" — ")[0] + ")";
+            return '<option value="' + v + '"' + (guiaFiltroPaquete === v ? " selected" : "") + ">" + etiqueta + "</option>";
+          }).join("") + "</select></div></div>";
+        html += '<p class="sub" id="guia-conteo" style="margin-bottom:1rem"></p><div class="guia-grid" id="guia-grid"></div>';
+        contenido.innerHTML = html;
+        function pintarGuia() {
+          const q = guiaBusqueda.toLowerCase();
+          const lista = GUIA.filter(function (g) {
+            const okP = guiaFiltroPaquete === "todos" || g.paquete === parseInt(guiaFiltroPaquete, 10);
+            const texto = (g.nombre + " " + g.area + " " + g.incluye.join(" ") + " " + g.puede.join(" ") + " " + g.dolor + " " + g.beneficio).toLowerCase();
+            return okP && (q === "" || texto.indexOf(q) !== -1);
+          });
+          $("guia-conteo").textContent = "Mostrando " + lista.length + " de " + GUIA.length + " módulos · Paquete activo: " + PAQUETES[paqueteActivo].nombre;
+          $("guia-grid").innerHTML = lista.length === 0 ? '<p class="vacio">Ningún módulo coincide con esa búsqueda.</p>' : lista.map(function (g) {
+            const desbloqueado = paqueteActivo >= g.paquete;
+            return '<article class="guia-card"><h3>' + esc(g.nombre) + ' <span class="tag acento">' + esc(g.area) + "</span></h3>" +
+              '<p><span class="tag ' + (g.paquete === 0 ? "verde" : g.paquete === 1 ? "acento" : g.paquete === 2 ? "ambar" : "oro") + '">Desde ' + esc(PAQUETES[g.paquete].nombre) + "</span> " +
+              (desbloqueado ? '<span class="tag verde">Desbloqueado en tu colegio</span>' : '<span class="tag gris">🔒 Requiere ' + esc(PAQUETES[g.paquete].nombre) + "</span>") + "</p>" +
+              "<h4>Qué incluye</h4><ul>" + g.incluye.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+              "<h4>Qué puede hacer el colegio</h4><ul>" + g.puede.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+              '<div class="dolor"><strong>Dolor:</strong> ' + esc(g.dolor) + "</div>" +
+              '<div class="beneficio"><strong>Beneficio:</strong> ' + esc(g.beneficio) + "</div>" +
+              '<p class="frase">' + esc(g.frase) + "</p>" +
+              '<div class="pie-guia">' + (desbloqueado ? '<span class="tag verde">Activo con tu paquete</span>' : (usuario.rol === "direccion" ? '<button class="btn chico" data-guia-activar="' + g.paquete + '">Activar ' + esc(PAQUETES[g.paquete].nombre) + "</button>" : '<span class="tag gris">Solo Dirección activa paquetes</span>')) + "</div></article>";
+          }).join("");
+          contenido.querySelectorAll("[data-guia-activar]").forEach(function (b) {
+            b.addEventListener("click", function () { paqueteActivo = parseInt(b.dataset.guiaActivar, 10); irA("guia"); });
+          });
+        }
+        $("guia-q").addEventListener("input", function () { guiaBusqueda = $("guia-q").value.trim(); pintarGuia(); });
+        $("guia-pkg").addEventListener("change", function () { guiaFiltroPaquete = $("guia-pkg").value; pintarGuia(); });
+        pintarGuia();
+      };
+
+      /* ---------- Asistente Cerebro (Cerebro AI) — incluido en todo ---------- */
+      function respuestaAsistente(texto) {
+        const q = texto.toLowerCase();
+        if (q.indexOf("lista") !== -1 || q.indexOf("asistencia") !== -1) return "Listo: pasé lista en los 6 grupos con lo registrado por los docentes. Asistencia de hoy: " + asistenciaGeneral() + "% promedio. Quedó guardado en ClassGuru.";
+        if (q.indexOf("avisa") !== -1 || q.indexOf("aviso") !== -1 || q.indexOf("familia") !== -1) return "Listo: el aviso quedó enviado a las familias por la app y por WhatsApp. Engage registró la entrega en el expediente de cada familia.";
+        if (q.indexOf("agenda") !== -1 || q.indexOf("reunion") !== -1 || q.indexOf("reunión") !== -1 || q.indexOf("cita") !== -1) return "Listo: agendé la reunión, avisé a los participantes y dejé el recordatorio en su WhatsApp. Al terminar, la minuta se guarda sola en Memory.";
+        if (q.indexOf("recibo") !== -1 || q.indexOf("pago") !== -1 || q.indexOf("cobro") !== -1) return "Listo: registré el pago y Finanzas lo concilió contra el estado de cuenta. La familia ya puede ver su recibo y su CFDI en la app.";
+        return "Listo: ejecuté «" + texto + "» desde tu WhatsApp y quedó registrado. Así trabaja el Asistente Cerebro: no solo responde, también agenda, registra y avisa.";
+      }
+      RENDER.asistente = function () {
+        let html = encabezado("Asistente Cerebro — Cerebro AI", "Incluido en todo Cerebro: el staff opera la plataforma desde su WhatsApp, con una nota de voz o un mensaje. Aquí lo pruebas como si escribieras por WhatsApp; cada acción queda registrada en esta sesión.");
+        html += '<section class="tarjeta"><div class="chips">' +
+          ["Pasa lista de hoy", "Avisa a las familias de la junta del viernes", "Agenda una reunión con la Familia Torres", "Registra el pago de colegiatura que acaba de llegar"].map(function (c) {
+            return '<button class="chip" data-pregunta="' + esc(c) + '">' + esc(c) + "</button>";
+          }).join("") + "</div>" +
+          '<div class="chat" id="chat-asistente"></div>' +
+          '<form class="chat-form" id="form-asistente"><input id="inp-asistente" type="text" placeholder="Escribe como si fuera tu WhatsApp…" autocomplete="off" /><button class="btn" type="submit">Enviar</button></form></section>';
+        html += '<section class="tarjeta"><h2>Acciones ejecutadas en esta sesión</h2><div id="asistente-acciones"></div></section>';
+        contenido.innerHTML = html;
+        const chat = $("chat-asistente");
+        function pintar() {
+          chat.innerHTML = mensajesAsistente.length === 0
+            ? '<div class="msg ia">Hola, soy el Asistente Cerebro. Pídeme algo por aquí — pasar lista, avisar a una familia, agendar — y lo ejecuto en la plataforma.</div>'
+            : mensajesAsistente.map(function (m) { return '<div class="msg ' + m.de + '">' + esc(m.texto) + "</div>"; }).join("");
+          chat.scrollTop = chat.scrollHeight;
+          $("asistente-acciones").innerHTML = accionesAsistente.length === 0
+            ? '<p class="vacio">Todavía no ejecutas acciones en esta sesión.</p>'
+            : accionesAsistente.map(function (a) { return '<div class="alerta" style="margin-bottom:.55rem"><div style="flex:1"><strong>' + esc(a.accion) + '</strong><br /><span style="color:var(--muted)">' + esc(a.resultado) + '</span></div><span class="tag verde">Ejecutada</span></div>'; }).join("");
+        }
+        function enviar(texto) {
+          const t = (texto || $("inp-asistente").value).trim();
+          if (!t) return;
+          const r = respuestaAsistente(t);
+          mensajesAsistente.push({ de: "usuario", texto: t });
+          mensajesAsistente.push({ de: "ia", texto: r });
+          accionesAsistente.unshift({ accion: t, resultado: r });
+          $("inp-asistente").value = "";
+          pintar();
+        }
+        $("form-asistente").addEventListener("submit", function (e) { e.preventDefault(); enviar(); });
+        contenido.querySelectorAll("[data-pregunta]").forEach(function (b) { b.addEventListener("click", function () { enviar(b.dataset.pregunta); }); });
+        pintar();
+      };
+
+      /* ---------- Memory — expedientes y documentos ---------- */
+      RENDER.memory = function () {
+        let html = encabezado("Memory — Expedientes y documentos", "La memoria institucional del colegio: dictas una nota de voz y el documento queda hecho en el formato del colegio — minutas, enfermería, formatos y expedientes — y todo se puede consultar después.");
+        html += '<div class="filtros"><div class="campo"><label for="mem-q">Consultar la memoria del colegio</label><input id="mem-q" type="search" placeholder="Busca en minutas, expedientes, enfermería…" /></div></div>';
+        html += '<section class="tarjeta"><h2>Dictar un documento nuevo</h2><p class="sub">Simula el dictado por voz escribiendo la nota: Memory la convierte en documento con el formato del colegio y la guarda en el expediente.</p>' +
+          '<div class="rejilla-2"><div class="campo"><label for="mem-tipo">Tipo</label><select id="mem-tipo"><option>Minuta</option><option>Enfermería</option><option>Expediente</option><option>Formato</option></select></div>' +
+          '<div class="campo"><label for="mem-titulo">Título</label><input id="mem-titulo" type="text" placeholder="Ej. Minuta — Reunión con la Familia Torres" /></div></div>' +
+          '<div class="campo"><label for="mem-detalle">Nota dictada</label><textarea id="mem-detalle" rows="3" placeholder="Dicta o escribe lo que pasó…"></textarea></div>' +
+          '<button class="btn" id="mem-guardar">Guardar en Memory</button><div class="resultado" id="mem-resultado" role="status"></div></section>';
+        html += '<section class="tarjeta"><h2>Documentos del colegio</h2><div id="mem-lista"></div><p class="vacio oculto" id="mem-vacio">Ningún documento coincide con la búsqueda.</p></section>';
+        contenido.innerHTML = html;
+        function pintar() {
+          const q = $("mem-q").value.trim().toLowerCase();
+          const lista = documentosMemory.filter(function (d) { return q === "" || (d.tipo + " " + d.titulo + " " + d.detalle).toLowerCase().indexOf(q) !== -1; });
+          $("mem-lista").innerHTML = lista.map(function (d) {
+            return '<div class="alerta" style="margin-bottom:.55rem"><div style="flex:1"><strong>' + esc(d.titulo) + '</strong><br /><span style="color:var(--muted)">' + esc(d.detalle) + '</span><br /><span class="tag acento">' + esc(d.tipo) + "</span> <span style='color:var(--muted);font-size:.85rem'>Registrado por: " + esc(d.autor) + "</span></div></div>";
+          }).join("");
+          $("mem-vacio").classList.toggle("oculto", lista.length > 0);
+        }
+        $("mem-q").addEventListener("input", pintar);
+        $("mem-guardar").addEventListener("click", function () {
+          const titulo = $("mem-titulo").value.trim();
+          const detalle = $("mem-detalle").value.trim();
+          const r = $("mem-resultado");
+          if (!titulo || !detalle) { r.className = "resultado pendiente"; r.textContent = "Escribe el título y la nota dictada para crear el documento."; return; }
+          documentosMemory.unshift({ tipo: $("mem-tipo").value, titulo: titulo, detalle: detalle, autor: usuario.nombre });
+          $("mem-titulo").value = ""; $("mem-detalle").value = "";
+          r.className = "resultado ok"; r.textContent = "✓ Documento creado con el formato del colegio y guardado en Memory. Ya se puede consultar con la búsqueda de arriba.";
+          pintar();
+        });
+        pintar();
+      };
+
+      /* ---------- Engage — retención con semáforo por familia ---------- */
+      function nivelEngage(a) {
+        let puntos = 0;
+        if (a.estadoPago === "Vencido") puntos += 2; else if (a.estadoPago === "Pendiente") puntos += 1;
+        if (a.prom < 7.5) puntos += 2; else if (a.prom < 8.2) puntos += 1;
+        if (a.asistencia < 85) puntos += 2; else if (a.asistencia < 92) puntos += 1;
+        if (a.bienestar === "rojo") puntos += 2; else if (a.bienestar === "amarillo") puntos += 1;
+        if (puntos >= 4) return "riesgo";
+        if (puntos >= 2) return "observacion";
+        return "sano";
+      }
+      function motivosEngage(a) {
+        const m = [];
+        if (a.estadoPago === "Vencido") m.push("colegiatura vencida"); else if (a.estadoPago === "Pendiente") m.push("pago pendiente");
+        if (a.prom < 7.5) m.push("promedio bajo (" + a.prom.toFixed(1) + ")"); else if (a.prom < 8.2) m.push("promedio en descenso");
+        if (a.asistencia < 85) m.push("asistencia baja (" + a.asistencia + "%)"); else if (a.asistencia < 92) m.push("faltas recientes");
+        if (a.bienestar === "rojo") m.push("bienestar en rojo"); else if (a.bienestar === "amarillo") m.push("bienestar en atención");
+        return m.length ? m.join(", ") : "sin señales de riesgo: pagos, promedio, asistencia y ánimo en orden";
+      }
+      RENDER.engage = function () {
+        const conteo = { sano: 0, observacion: 0, riesgo: 0 };
+        ALUMNOS.forEach(function (a) { conteo[nivelEngage(a)]++; });
+        let html = encabezado("Engage — Retención de familias", "El expediente vivo de cada familia: Engage escucha pagos, calificaciones, asistencia, mensajes y ánimo, y marca a cada familia como sana, en observación o en riesgo de irse, con el motivo.");
+        html += '<div class="kpis">' +
+          '<div class="kpi"><small>🟢 Sanas</small><div class="valor">' + conteo.sano + '</div><div class="detalle">Sin señales de riesgo</div></div>' +
+          '<div class="kpi"><small>🟡 En observación</small><div class="valor">' + conteo.observacion + '</div><div class="detalle">Dar seguimiento esta semana</div></div>' +
+          '<div class="kpi"><small>🔴 En riesgo</small><div class="valor">' + conteo.riesgo + '</div><div class="detalle">Actuar hoy: retener cuesta menos que captar</div></div></div>';
+        html += '<div class="filtros"><div class="campo"><label for="eng-filtro">Ver familias</label><select id="eng-filtro"><option value="">Todas las familias</option><option value="riesgo">Solo en riesgo</option><option value="observacion">Solo en observación</option><option value="sano">Solo sanas</option></select></div></div>';
+        html += '<section class="tarjeta"><h2>Expediente vivo por familia</h2><div class="tabla-wrap"><table><thead><tr><th>Familia</th><th>Alumno</th><th>Semáforo</th><th>Señales</th><th>Acción sugerida</th></tr></thead><tbody id="tabla-engage"></tbody></table></div></section>';
+        html += '<section class="tarjeta"><h2>Comunicados que sí se leen</h2><p class="sub">Engage manda el comunicado por la app de familias y por WhatsApp, y registra quién lo leyó en el expediente vivo de cada familia.</p><button class="btn" id="eng-comunicado">Enviar comunicado de la semana</button><div class="resultado" id="eng-resultado" role="status"></div></section>';
+        contenido.innerHTML = html;
+        function pintar() {
+          const f = $("eng-filtro").value;
+          const lista = ALUMNOS.filter(function (a) { return f === "" || nivelEngage(a) === f; });
+          $("tabla-engage").innerHTML = lista.map(function (a) {
+            const n = nivelEngage(a);
+            const sem = n === "sano" ? '<span class="semaforo"><i class="v"></i>Sana</span>' : n === "observacion" ? '<span class="semaforo"><i class="a"></i>Observación</span>' : '<span class="semaforo"><i class="r"></i>En riesgo</span>';
+            const accion = n === "riesgo" ? "Llamar hoy a la familia, escuchar el motivo y acordar un plan (apoyo académico o plan de pagos)."
+              : n === "observacion" ? "Mensaje personal esta semana y revisión del expediente en 7 días."
+              : "Sin acción: mantener la cercanía habitual.";
+            return "<tr><td><strong>" + esc(a.tutor) + "</strong></td><td>" + esc(a.nombre) + "<br /><small style='color:var(--muted)'>" + esc(a.grupoNombre) + "</small></td><td>" + sem + "</td><td>" + esc(motivosEngage(a)) + "</td><td>" + accion + "</td></tr>";
+          }).join("");
+        }
+        $("eng-filtro").addEventListener("change", pintar);
+        $("eng-comunicado").addEventListener("click", function () {
+          const r = $("eng-resultado");
+          r.className = "resultado ok";
+          r.textContent = "✓ Comunicado enviado a las 36 familias por app y WhatsApp. Engage registrará la lectura en cada expediente vivo y avisará de las familias sin respuesta.";
+        });
+        pintar();
+      };
+
+      /* ---------- Accesos — entradas, salidas y credenciales ---------- */
+      RENDER.accesos = function () {
+        let html = encabezado("Accesos", "Entradas y salidas con QR y credencial: la familia avisa que llegó, el salón sabe a quién bajar y en puerta se verifica a quién se entrega cada alumno. Todo queda en el historial.");
+        html += '<section class="tarjeta"><h2>Registrar movimiento en puerta</h2>' +
+          '<div class="rejilla-2"><div class="campo"><label for="acc-alumno">Alumno</label><select id="acc-alumno">' +
+          ALUMNOS.map(function (a) { return '<option value="' + a.id + '">' + esc(a.nombre) + " — " + esc(a.grupoNombre) + "</option>"; }).join("") + "</select></div>" +
+          '<div class="campo"><label for="acc-tipo">Movimiento</label><select id="acc-tipo"><option>Entrada</option><option>Salida</option></select></div></div>' +
+          '<div class="campo"><label for="acc-detalle">Detalle (quién recoge, credencial, aviso de la familia)</label><input id="acc-detalle" type="text" placeholder="Ej. Recogió: papá (verificado en puerta)" /></div>' +
+          '<button class="btn" id="acc-registrar">Registrar en puerta</button><div class="resultado" id="acc-resultado" role="status"></div></section>';
+        html += '<section class="tarjeta"><h2>Historial de hoy</h2><div id="acc-lista"></div></section>';
+        contenido.innerHTML = html;
+        function pintar() {
+          $("acc-lista").innerHTML = historialAccesos.map(function (h) {
+            return '<div class="alerta" style="margin-bottom:.55rem"><div style="flex:1"><strong>' + esc(h.alumno) + "</strong> — " + esc(h.tipo) + " · " + esc(h.hora) + '<br /><span style="color:var(--muted)">' + esc(h.detalle) + "</span></div>" +
+              (h.tipo === "Entrada" ? '<span class="tag verde">Entrada</span>' : '<span class="tag ambar">Salida</span>') + "</div>";
+          }).join("");
+        }
+        $("acc-registrar").addEventListener("click", function () {
+          const a = ALUMNOS[parseInt($("acc-alumno").value, 10)];
+          const tipo = $("acc-tipo").value;
+          const detalle = $("acc-detalle").value.trim() || "Credencial QR";
+          const hora = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+          historialAccesos.unshift({ alumno: a.nombre, tipo: tipo, hora: hora, detalle: detalle });
+          const r = $("acc-resultado");
+          r.className = "resultado ok";
+          r.textContent = "✓ " + tipo + " registrada para " + a.nombre + " a las " + hora + ". La familia recibió el aviso en su app en este momento.";
+          $("acc-detalle").value = "";
+          pintar();
+        });
+        pintar();
+      };
+
+      /* ---------- Operación — biblioteca, inventario y espacios ---------- */
+      RENDER.operacion = function () {
+        let html = encabezado("Operación", "Biblioteca, inventario y espacios del colegio en el mismo sistema: préstamos en segundos, existencias con QR y reservas sin empalmes.");
+        html += '<section class="tarjeta"><h2>Biblioteca</h2><div class="tabla-wrap"><table><thead><tr><th>Libro</th><th>Alumno</th><th>Vence</th><th>Estado</th><th></th></tr></thead><tbody id="op-biblio"></tbody></table></div></section>';
+        html += '<div class="rejilla-2"><section class="tarjeta"><h2>Inventario</h2>' +
+          inventarioDemo.map(function (e) { return '<div class="alerta" style="margin-bottom:.55rem"><div><strong>' + esc(e.equipo) + "</strong><br /><span style='color:var(--muted)'>" + esc(e.nota) + "</span></div></div>"; }).join("") + "</section>";
+        html += '<section class="tarjeta"><h2>Espacios</h2><div id="op-espacios"></div>' +
+          '<div class="campo" style="margin-top:.8rem"><label for="op-nuevo-espacio">Reservar espacio</label><input id="op-nuevo-espacio" type="text" placeholder="Ej. Auditorio — Ensayo del festival, jueves 11, 09:00" /></div>' +
+          '<button class="btn chico" id="op-reservar">Reservar sin empalmes</button><div class="resultado" id="op-resultado" role="status"></div></section></div>';
+        contenido.innerHTML = html;
+        function pintarBiblio() {
+          $("op-biblio").innerHTML = prestamosBiblio.map(function (p, i) {
+            return "<tr><td><strong>" + esc(p.libro) + "</strong></td><td>" + esc(p.alumno) + "</td><td>" + esc(p.vence) + "</td><td>" +
+              (p.estado === "Prestado" ? '<span class="tag ambar">Prestado</span>' : '<span class="tag verde">Disponible</span>') + '</td><td>' +
+              (p.estado === "Prestado" ? '<button class="btn chico" data-devolver="' + i + '">Registrar devolución</button>' : "") + "</td></tr>";
+          }).join("");
+          contenido.querySelectorAll("[data-devolver]").forEach(function (b) {
+            b.addEventListener("click", function () { const p = prestamosBiblio[parseInt(b.dataset.devolver, 10)]; p.estado = "Disponible"; p.alumno = "—"; p.vence = "—"; pintarBiblio(); });
+          });
+        }
+        function pintarEspacios() {
+          $("op-espacios").innerHTML = reservasEspacios.map(function (r) {
+            return '<div class="alerta" style="margin-bottom:.55rem"><div style="flex:1"><strong>' + esc(r.espacio) + "</strong> — " + esc(r.uso) + '<br /><span style="color:var(--muted)">' + esc(r.cuando) + '</span></div><span class="tag verde">' + esc(r.estado) + "</span></div>";
+          }).join("");
+        }
+        $("op-reservar").addEventListener("click", function () {
+          const texto = $("op-nuevo-espacio").value.trim();
+          const r = $("op-resultado");
+          if (!texto) { r.className = "resultado pendiente"; r.textContent = "Describe el espacio, el uso, el día y la hora para reservarlo."; return; }
+          const choque = reservasEspacios.some(function (x) { return texto.toLowerCase().indexOf(x.espacio.toLowerCase()) !== -1 && texto.indexOf(x.cuando.split(",")[0].split(" ").pop()) !== -1; });
+          reservasEspacios.unshift({ espacio: texto.split("—")[0].split("-")[0].trim() || "Espacio", uso: texto, cuando: "Por confirmar", estado: "Reservado" });
+          r.className = "resultado ok";
+          r.textContent = choque ? "✓ Reserva registrada. Cerebro detectó una posible cercanía con otra reserva y propuso el horario alterno en el aviso a los organizadores." : "✓ Reserva registrada sin empalmes: Cerebro revisó docentes, grupos y espacios antes de confirmar.";
+          $("op-nuevo-espacio").value = "";
+          pintarEspacios();
+        });
+        pintarBiblio();
+        pintarEspacios();
+      };
+
+      /* ---------- Horarios — generados con IA, sin cruces ---------- */
+      RENDER.horarios = function () {
+        let html = encabezado("Horarios", "El horario del ciclo generado con las reglas del colegio: ningún docente, grupo o espacio se cruza. Cambia una materia y Horarios valida el cruce al momento.");
+        html += '<section class="tarjeta"><div class="tabla-wrap"><table><thead><tr><th>Hora</th>' +
+          GRUPOS.map(function (g) { return "<th>" + esc(g.nombre) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+          HORARIO.map(function (fila) {
+            return "<tr><td><strong>" + fila[0] + "</strong></td>" + fila.slice(1).map(function (m) { return "<td>" + esc(m) + "</td>"; }).join("") + "</tr>";
+          }).join("") + "</tbody></table></div>" +
+          '<p style="margin-top:.8rem"><span class="tag verde">✓ Sin cruces</span> <span style="color:var(--muted)">Cada grupo tiene a su docente titular o al especialista de la materia en cada bloque; Inglés y Educación Física rotan sin empalmarse entre grupos.</span></p></section>';
+        html += '<section class="tarjeta"><h2>Probar un cambio</h2><p class="sub">Elige un grupo y un bloque e intenta poner la misma materia especial al mismo tiempo en dos grupos: Horarios detecta el cruce del especialista.</p>' +
+          '<div class="rejilla-2"><div class="campo"><label for="hor-grupo">Grupo</label><select id="hor-grupo">' + GRUPOS.map(function (g, i) { return '<option value="' + i + '">' + esc(g.nombre) + "</option>"; }).join("") + "</select></div>" +
+          '<div class="campo"><label for="hor-bloque">Bloque</label><select id="hor-bloque">' + HORARIO.map(function (f, i) { return '<option value="' + i + '">' + f[0] + "</option>"; }).join("") + "</select></div></div>" +
+          '<div class="campo"><label for="hor-materia">Materia</label><select id="hor-materia"><option>Inglés</option><option>Español</option><option>Matemáticas</option><option>Ciencias</option></select></div>' +
+          '<button class="btn" id="hor-validar">Validar cambio</button><div class="resultado" id="hor-resultado" role="status"></div></section>';
+        contenido.innerHTML = html;
+        $("hor-validar").addEventListener("click", function () {
+          const gi = parseInt($("hor-grupo").value, 10);
+          const bi = parseInt($("hor-bloque").value, 10);
+          const materia = $("hor-materia").value;
+          const r = $("hor-resultado");
+          if (materia === "Inglés") {
+            const otro = HORARIO[bi].slice(1).findIndex(function (m, idx) { return m === "Inglés" && idx !== gi; });
+            if (otro !== -1) {
+              r.className = "resultado pendiente";
+              r.textContent = "⚠ Cruce detectado: la docente de Inglés ya está con " + GRUPOS[otro].nombre + " a las " + HORARIO[bi][0] + ". Horarios propone mover este bloque a la siguiente hora libre, sin tocar a los demás grupos.";
+              return;
+            }
+          }
+          r.className = "resultado ok";
+          r.textContent = "✓ Sin cruces: " + materia + " puede colocarse en " + GRUPOS[gi].nombre + " a las " + HORARIO[bi][0] + "; ningún docente, grupo ni espacio se empalma.";
+        });
+      };
+
+      /* ---------- Studio — marketing con la identidad del colegio ---------- */
+      RENDER.studio = function () {
+        let html = encabezado("Studio — Marketing del colegio", "Studio aprende la identidad del Colegio Educ-IA Demo — verde institucional, tono cercano y directo — y produce la campaña completa. Cada pieza lleva a una página que atiende 24/7 y registra a la familia en Grow.");
+        html += '<section class="tarjeta"><h2>Crear una campaña</h2>' +
+          '<div class="rejilla-2"><div class="campo"><label for="st-tema">Tema de la campaña</label><input id="st-tema" type="text" placeholder="Ej. Jornada de puertas abiertas de enero" /></div>' +
+          '<div class="campo"><label for="st-formato">Formato</label><select id="st-formato"><option>Publicación + historia</option><option>Video corto</option><option>Mensaje de WhatsApp</option><option>Página de campaña</option></select></div></div>' +
+          '<button class="btn" id="st-crear">Generar campaña con la identidad del colegio</button></section>';
+        html += '<section class="tarjeta"><h2>Campañas del colegio</h2><div id="st-lista"></div></section>';
+        contenido.innerHTML = html;
+        function pintar() {
+          $("st-lista").innerHTML = campanasStudio.map(function (c) {
+            return '<div class="alerta" style="margin-bottom:.55rem"><div style="flex:1"><strong>' + esc(c.tema) + '</strong> <span class="tag oro">' + esc(c.formato) + '</span><br /><span style="color:var(--muted)">' + esc(c.texto) + '</span><br /><span class="tag acento">Conectada a Grow: las respuestas entran al embudo de admisiones</span></div></div>';
+          }).join("");
+        }
+        $("st-crear").addEventListener("click", function () {
+          const tema = $("st-tema").value.trim();
+          if (!tema) { $("st-tema").focus(); return; }
+          campanasStudio.unshift({ tema: tema, formato: $("st-formato").value, texto: tema + " — En el Colegio Educ-IA Demo, cada alumno aprende a su ritmo con su tutor de IA y cada familia sigue su avance en tiempo real. Agenda tu visita: la página de la campaña atiende y registra tu lugar en Grow al momento." });
+          $("st-tema").value = "";
+          pintar();
+        });
+        pintar();
       };
     </script>
   </body>
